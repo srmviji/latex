@@ -1,0 +1,2165 @@
+\documentclass[xcolor=dvipsnames]{beamer} % dvipsnames gives more built-in colors
+
+\usetheme{Madrid}
+\usepackage{xcolor}
+\useoutertheme{miniframes} % Alternatively: miniframes, infolines, split
+\useinnertheme{circles}
+
+\definecolor{UBCblue}{rgb}{0.04706, 0.13725, 0.26667} % UBC Blue (primary)
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{math}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{longtable}
+
+
+%\usecolortheme[named=UBCblue]{structure}
+%\usecolortheme[named=Mahogany]{structure} % ,Sample dvipsnames color%\documentclass{beamer}
+\usefonttheme{serif}
+%\usecolortheme{crane}
+%\usecolortheme{seahorse}
+%\usecolortheme{seahorse} % Dark gray with blue highlights
+\useinnertheme{rounded} % Rounded elements
+\useoutertheme{shadow}
+%\useinnertheme{rectangles}
+\mode<presentation>
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+%{\usetheme{AnnArbor}}
+%\usepackage{tikz}
+%\usepackage{amsthm,mathrsfs,amsfonts,amsmath,pifont,graphicx,times,ragged2e,dsfont}
+%\usepackage{hyperref}
+%\usepackage{booktabs}
+
+%\hypersetup{colorlinks=true}
+%\usetikzlibrary{arrows,shapes}
+%\definecolor{ggreen}{rgb}{0, 0.56, 0}
+ %     \definecolor{gggreen}{rgb}{0.,0.59,0.}
+  %    \definecolor{vio}{rgb}{0.4,0.,0.8}
+			 %\usecolortheme[rgb={.41,0,0}]{structure}
+%			 \usecolortheme[rgb={.8,.1,.2}]{structure} % Yellow/Green colors
+%			  \usefonttheme{serif}
+%\definecolor{color11}{RGB}{0,50,200}
+%\definecolor{red1}{RGB}{190,50,30}
+%\definecolor{red1}{RGB}{190,50,30}
+
+%\documentclass{article}
+\usepackage{graphicx}
+\usepackage{tabularx,etoolbox}
+
+%\apptocmd{\thebibliography}{\justifying}{}{}
+\graphicspath{ {./images/} }
+
+\usepackage{verbatim}
+\def\be{\begin{equation}}
+\def\ee{\end{equation}}
+   \setbeamercolor{math text}{fg=blue!80!black}
+   \setbeamerfont{normal text}{size=\small}
+%\everydisplay{\color{blue}}
+%\usetikzlibrary{arrows,shapes,backgrounds}
+\def\j{\justifying}
+%\setbeamercolor{structure}{fg=color11}
+%\setbeamercolor{frametitle}{fg=red1}
+
+%-------------------- title color -------------------------
+%\setbeamercolor{title}{fg=red1}
+\setbeamercovered{invisible}
+\setbeamercovered{transparent}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamertemplate{theorems}[numbered]
+\setbeamertemplate{items}[ball]
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\renewcommand{\familydefault}{\rmdefault}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{defn}{Definition}
+\newtheorem{result}{Result}
+\newtheorem{cor}{Corollary}[section]
+\newtheorem{rem}{Remark}[section]
+\newtheorem{ex}{Example}[section]
+\newtheorem{lem}{Lemma}[section]
+\numberwithin{equation}{section}
+
+\setbeamertemplate{theorems}[numbered] % Important
+\newcounter{defnctr}
+\newcounter{thmctr}
+
+\newenvironment{mydefinition}[1][]{
+  \refstepcounter{defnctr}
+  \begin{block}{Definition \thedefnctr #1}
+}{
+  \end{block}
+}
+
+\newenvironment{mytheorem}[1][]{
+  \refstepcounter{thmctr}
+  \begin{block}{Theorem \thethmctr #1}
+}{
+  \end{block}
+}
+
+\author[C. Vijayan]{C. Vijayan}
+
+\title{Pre Ph.D. Talk}
+\vspace{.5cm}
+\begin{document}
+\rmfamily
+\begin{frame}
+\centering
+\frametitle{\textcolor{white}{\centering PRICING OPTION WITH MATHEMATICAL \\\\\\\ \hspace{100} \quad MODELS}}
+
+\begin{block}{\hspace{130}}
+\hspace{135}\textbf{C. Vijayan}\\
+\hspace{127}RC2133001011034 \\
+\hspace{110}Full-Time Research Scholar \\
+\end{block}
+\begin{block}{\hspace{120}{Under the Guidance of}}
+\hspace{115}\textbf{Dr. R. MANIMARAN}\\
+\hspace{130}Assistant Professor\\
+\hspace{110}Department of Mathematics\\
+\hspace{80} Faculty of Engineering and Technology \\
+\hspace{80}SRM Institute of Science and Technology\\
+\hspace{140} Vadapalani Campus
+\end{block}
+\end{frame}
+
+\begin{frame}{\hspace{50}DOCTORAL COMMITTEE MEMBERS}
+\begin{columns}[T] % align columns
+				\begin{column}{.48\textwidth}
+						\color{grey}\rule{\linewidth}{4pt}
+						\justifying
+
+					\textbf{Dr.~Neelesh S Upadhye}\\~\\Professor,\\Department of Mathematics,\\Indian Institute of Technology Madras,\\Chennai 600036, Tamil Nadu,\\ India. \\
+                    Email:  neelesh@iitm.ac.in
+                   
+					\end{column}%
+				\hfill%
+				\begin{column}{.48\textwidth}
+						\color{rbg}\rule{\linewidth}{4pt}
+	
+
+	\textbf{Dr.~P. Sam Johnson }\\~\\ Professor and Head,\\Department of Mathematical and Computational Sciences,\\National Institute of Technology, Surathkal, \\Mangaluru 575 025, Karnataka, India.\\ Email: sam@nitk.edu.in 
+					\end{column}%
+			\end{columns}
+
+\end{frame}
+
+
+
+
+\begin{frame}{\hspace{120}Academic Details}
+\begin{block}{\hspace{30}}
+\begin{itemize}
+    \item Date of Registration \hspace{105}: 31.12.2020
+    \item Date of Joining \hspace{129}: 06.01.2021
+    \item Date of First Doctoral Committee Meeting: 18.02.2021
+    \item Date of Comprehensive Viva Examination\ : 07.11.2022
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{\hspace{110}Course Work Details}
+\begin{block}{\hspace{30}}
+\begin{center}
+\begin{tabular}{ | m{2cm} | m{7cm}| m{1cm} | } 
+  \hline
+  
+   \textbf{Subject Code} & \textbf{Course Name} & \textbf{Grade}  \\ 
+  
+  \hline
+  
+   RME001 & Research Methodology  & B+  \\ 
+  \hline
+   RPE17001 & Research and Publication Ethics & B  \\ 
+  \hline
+  MA3002 & Stochastic model in Mathematical Biology & B \\
+  \hline
+  MA3017 & Stochastic differential equation & B+ \\
+  \hline 
+  MA3020 & Statistical Inference & B+ \\
+  \hline
+\end{tabular}
+\end{center}
+\end{block}
+
+\end{frame}
+
+
+
+\begin{frame}{Contents}
+\setlength{\itemsep}{1em}
+\begin{enumerate}
+\justifying
+    \item Chapter 1: Introduction
+    \item Chapter 2: Option pricing techniques stochastic delay model with  \\ \hspace*{4.7 em} under Poisson jump
+    \item Chapter 3: Solving Fractional Black-Scholes Partial Differential  \\  \hspace*{4.7 em} Equations by Shehu Decomposition Method
+    \item Chapter 4: Application of Homotopy Analysis Shehu
+Transform  \\ \hspace*{4.7 em} Method for Fractional Black-Scholes
+Equation
+    \item Chapter 5: Fractional Black-Scholes Equation described by the  \\ \hspace*{4.7 em} Conformable Fractional Derivative with Three Different \\ \hspace*{4.7 em} Method
+    \item Chapter 6: Solving Two-Dimensional Black-Scholes Equation by  \\ \hspace*{4.7 em} Conformable Shehu Homotopy Analysis Method
+    \item Chapter 7: Conclusion and Future Work
+    \item Publication Details
+    \item References
+\end{enumerate}
+    
+\end{frame}
+	
+    
+    %\begin{frame}
+	%	\only<1>{\tableofcontents[sections={1-5}]}
+	%	\only<2>{\tableofcontents[sections={6-11}]} 
+	%	\frametitle{Contents}
+		% \tableofcontents[pausesections,shaded]
+	%\end{frame}
+	% TABLE OF CONTENTS AT BEGIN OF EACH SECTION
+	
+
+%\begin{frame}{Table of Contents}
+%\tableofcontents
+%\end{frame}
+
+
+\begin{frame}{Chapter 1}
+\begin{block}{Introduction}
+ 
+\end{block}
+\end{frame}
+
+\section{\textbf{Introduction}}
+	\begin{frame}{Introduction}
+		\begin{itemize}
+			\justifying
+		\item  Mathematical finance encompasses the use of mathematical models and methods to analyze financial markets, instruments, and decisions. It offers a structured approach to examining different aspects of finance, such as pricing derivatives, managing risk, and making investment choices \cite{Hull}.
+        
+        \item A key focus in mathematical finance is the valuation of financial derivatives like options, futures, and swaps. Options, for instance, grant the holder the right, but not the obligation, to buy or sell an underlying asset at a predetermined price by a specific date \cite{Hull}. 
+
+        \item The expiration date plays a crucial role in determining the nature of options. While European options are limited to being exercised only on the expiration day, American options offer the flexibility to be exercised at any point leading up to the expiration date \cite{Hull}.
+        \end{itemize}
+        \end{frame}
+
+        \begin{frame}{}
+        \item Option pricing models, including the renowned Black-Scholes model developed by Fischer Black, Myron Scholes, and Robert Merton in 1973 , aim to determine the fair value of options by considering factors like the underlying asset's current price, the strike price, time to expiration, interest rates, and volatility \cite{Black}.\\~\\
+
+       \item  We standardize the parameters and adjust the equations for consistency, following the defined notation of the Black-Scholes model.
+
+
+
+
+\\~\\
+
+\textbf{Black-Scholes Equation:}\\~\\
+The Black-Scholes equation for a European option is \cite{Ahmed1,Wilmott}:
+\begin{eqnarray}
+    \frac{\partial V}{\partial t} + \frac{1}{2} \sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + rS \frac{\partial V}{\partial S} - rV = 0, \quad (S, t) \in \mathbb{R}^+ \times (0, T).
+\end{eqnarray}     
+        \end{frame}
+        
+        
+ \begin{frame}{}
+\begin{equannary}
+ \begin{itemize}
+        \item \(V(S,t)\) represents the option price as a function of asset price \(S\) and time \(t\).
+        \item $\sigma$ is the volatility.  
+        \item \(r\) is the risk-free interest rate.  
+        \item \(E\) is the strike price.  
+        \item  \(T\) is the maturity.  
+    \end{itemize}
+    
+\end{equannary}
+\\~\\
+The Black-Scholes formula for the value of a European call option is given by \cite{Black}:
+\begin{eqnarray}
+    V_C(S_t,t) = S_t N(d_1) - E e^{-r(T - t)} N(d_2),
+\end{eqnarray}
+where:
+\begin{itemize}
+    \item $S_t$ is the stock price,
+    \item $V_C(S_t,t)$ is the price of the call option as a function of the stock price and time,
+    \end{itemize}
+ \end{frame}      
+
+\begin{frame}{}
+\begin{itemize}
+    \item $E$ is the strike price,
+    \item \((T - t)\) is the time to maturity (in years),
+    \item $N(d_1)$ and $N(d_2)$ are the cumulative distribution functions of the standard normal distribution.
+\end{itemize}
+
+The terms $d_1$ and $d_2$ are defined as:
+\begin{equation}
+    \begin{split}
+        d_1 =& \frac{\ln\left(\frac{S_t}{E}\right) + \left(r + \frac{\sigma^2}{2}\right)(T - t)}{\sigma \sqrt{T - t}}, 
+\quad       \\                                                     
+d_2 =& d_1 - \sigma \sqrt{T - t} 
+    \end{split}
+\end{equation}
+
+The Black-Scholes formula for the price of a European put option \cite{Black} :
+\begin{eqnarray}
+    V_P(S_t,t) = e^{-rT}E N(-d_{2}) - S(t)N(-d_{1})
+\end{eqnarray}
+\end{frame}
+    
+
+\begin{frame}{Example Setup (Based on Hull, 2017)}
+\textbf{Assume the following parameters:}
+\begin{itemize}
+    \item Stock price \( S = \text{₹}100 \)
+    \item Strike price \( E = \text{₹}105 \)
+    \item Volatility \( \sigma = 20\% = 0.20 \)
+    \item Risk-free rate \( r = 5\% = 0.05 \)
+    \item Time to maturity \( T - t = 0.25 \) years (3 months)
+\end{itemize}
+\bigskip
+\textbf{Goal:} Compute the fair value of a European call option using the Black-Scholes formula.
+\end{frame}
+
+% Slide: Black-Scholes Formula
+\begin{frame}{Black-Scholes Formula for Call Option}
+\textbf{Black-Scholes formula:}
+\[
+V_C(S,t) = S N(d_1) - E e^{-r(T - t)} N(d_2)
+\]
+
+\textbf{Where:}
+\[
+d_1 = \frac{\ln(S/E) + (r + \frac{1}{2} \sigma^2)(T - t)}{\sigma \sqrt{T - t}}, \quad
+d_2 = d_1 - \sigma \sqrt{T - t}
+\]
+
+\textbf{Result:}
+\[
+V_C \approx \text{₹}2.34
+\]
+
+\vspace{0.5em}
+\textit{(Hull, 2017, Ch. 13)}
+\end{frame}
+
+% Slide: Interpretation
+\begin{frame}{What Does ₹2.34 Mean?}
+\textbf{This is the fair premium of the option.}
+\bigskip
+
+You pay ₹2.34 per share today to buy the stock at ₹105 after 3 months.
+
+\vspace{0.5em}
+\textbf{Breakeven price:} ₹105 + ₹2.34 = ₹107.34
+\end{frame}
+
+% Slide: Buyer and Seller Perspectives
+
+
+
+		
+
+	
+	\begin{frame}{Literature Survey}
+    \justifying
+\begin{itemize}
+
+
+\item Louis Bachelier's 1900 thesis introduced an option pricing formula based on normally distributed asset prices \cite{Bachelier}.\\~\\
+
+ 
+
+\item Sprenkle (1961) proposed a model using a log-normal distribution and geometric Brownian motion for asset prices \cite{Sprenkle}.\\~\\
+
+ 
+
+\item In 1973, Black and Scholes formulated the Black-Scholes equation to price European options on assets with Brownian motion, drift, and constant volatility \cite{Black}.\\~\\
+
+
+
+
+ 
+
+\item  V. Gulkac (2010), calculates the analytical solution to the Black-Scholes problem in terms of convergent power series that is simple to compute using the homotopy perturbation method \cite{Gulkac}.\\~\\
+\end{itemize}
+	
+	\end{frame}
+
+\begin{frame}
+    \justifying % Ensures justified text for the entire frame
+\begin{itemize}
+    \item Elbeleze et al. (2013) solved the fractional Black-Scholes problem using the Sumudu transform and He's polynomials in conjunction with the homotopy perturbation method \cite{Elbeleze}.\\~\\
+
+    \item Allahviranloo et al. (2013) solved the fractional Black-Scholes equation using the Adomian decomposition method, modified Adomian decomposition method, variational iteration method, modified variational iteration method, homotopy perturbation method, modified homotopy perturbation method, and homotopy analysis method. The homotopy analysis method converges faster than the other methods \cite{Allahviranloo}.\\~\\
+
+    \item Kumar et al. (2014) compared two numerical algorithms for the time-fractional Black-Scholes equation for European options using the homotopy perturbation method and the homotopy analysis method \cite{Kumar}.\\~\\
+\end{itemize}
+\end{frame}
+
+\begin{frame}{}
+\justifying % Ensures justified text for the entire frame
+\begin{itemize}
+    \item Ghandehari et al. (2016) used a combination of the homotopy perturbation method and the separation of variables method to precisely solve option pricing problems based on the fractional Black-Scholes equation \cite{Ghandehari}.\\~\\
+    
+    \item Khan and Ansari (2016) derived an analytical solution to the fractional Black-Scholes equation using the Sumudu transform \quad and its differential and integral properties \cite{Khan}.\\~\\
+
+    \item Ouafoudi and Gao (2018) applied the homotopy perturbation method, modified homotopy perturbation method, and Sumudu transforms to the fractional Black-Scholes equation, achieving equivalent outcomes for both approaches \cite{Ouafoudi}.\\~\\
+
+    \item Yavuz and Ozdemir (2018) used an iterative method to derive an approximate solution for fractional Black-Scholes models in a conformable derivative sense \cite{Yavuz}.\\~\\
+\end{itemize}
+\end{frame}
+
+\begin{frame}{}
+\justifying % Ensures justified text for the entire frame
+\begin{itemize}
+    \item Ndolane Sene et al. (2019) derived analytical solutions for the fractional Black-Scholes equation using the Caputo generalized fractional derivative with the homotopy perturbation method \cite{Fall}.\\~\\
+    
+    \item Alfaqeih and Ozis (2020) used the Aboodh transform and the Adomian decomposition method to solve a fractional Black Scholes equation \cite{Alfaqeih}.\\~\\
+ 
+    \item Fadugba and Edogbanya (2020) compared the fractional Laplace transform homotopy perturbation method to the fractional reduced differential transform method for solving the time fractional Black-Scholes equation \cite{Fadugba}.\\~\\
+
+    \item Edeki et al. (2020) obtained the analytical solution of the time space fractional Black-Scholes equation using a coupled transform approach that combines the fractional complex transform and reduced differential transform methods \cite{Edeki}.\\~\\
+\end{itemize}
+\end{frame}
+
+\begin{frame}{}
+\justifying % Ensures justified text for the entire frame
+\begin{itemize}
+    \item Bhadane et al. (2020) derived analytical solutions for the fractional Black-Scholes equation using a combination of the homotopy perturbation method and the Elzaki transform, known as the Elzaki transform homotopy perturbation method \cite{Bhadane}.\\~\\
+    
+    \item Ahmad et al. (2021) solved the fractional Black-Scholes problem using a modified version of the differential transform method, called the fractional reduced differential transform method \cite{Ahmad}.\\~\\
+ 
+    \item Zhang et al. (2022) obtained an approximate solution for the fuzzy time-fractional Black-Scholes European option pricing equation using the homotopy transform method under granular differentiability \cite{Zhang}.\\~\\
+
+    \item Yu et al. (2023) proposed an alternative analytical method to solve the two-dimensional Black-Scholes-Merton (BSM) equation for pricing options on two underlying assets \cite{Yu}.\\~\\
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Research Gap}
+   \begin{itemize}
+       \item Classical Black–Scholes models assume constant volatility and no memory, which fails to capture real market behaviors such as jumps, skewness, and delays.
+       \item Most existing extensions of the Black–Scholes model rely on traditional fractional derivatives (Caputo, Riemann–Liouville), which are computationally heavy and not suitable for efficient pricing.
+       \item Prior studies on FBSE and GFBSE focus mainly on theoretical/numerical validation but lack application to real market data.
+       \item The practical impact of fractional order on option pricing has not been fully explored or benchmarked against the classical model.
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Objective}
+\begin{itemize}
+    \item Extend Black–Scholes by integrating stochastic delay differential equations (SDDEs) with Poisson jumps.
+    \item Formulate and analyze the Fractional and Generalized Fractional Black–Scholes Equations (FBSE & GFBSE).
+    \item Apply multiple analytical and semi-analytical methods—including Homotopy Analysis, Variational Iteration, Shehu Transform, Decomposition, and Reduced Differential Transform Methods—to solve FBSE and GFBSE.
+    Compare methods for accuracy, convergence, and efficiency, and study the effect of fractional order.
+    \item Apply models to real option data, benchmark against BSM, and provide a practical workflow for financial markets.    
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Preliminaries}
+		The definitions of certain basic topics are presented in this section.
+
+\begin{mydefinition}[\cite{Fahd}]
+    The Riemann-Liouville fractional integral of $f$ with order $\mu$ is defined by 
+\begin{eqnarray}
+    I^\mu f(x) = \frac{1}{\Gamma(\mu)} \int_{0}^{x} (x - \tau)^{\mu - 1} f(\tau)d\tau.
+\end{eqnarray}
+\end{mydefinition}
+
+\begin{mydefinition}[\cite{Fahd}]
+     The Riemann-Liouville fractional derivative of $f$ with order $\mu$ is defined by 
+\begin{eqnarray}
+\begin{split}
+    D_{x}^\mu f(x) =& \frac{1}{\Gamma(m-\mu)}\frac{d^m}{dx^m}
+\int_{0}^{x} (x - \tau)^{m-\mu-1} f(\tau)d\tau.
+\end{split}
+\end{eqnarray}
+\end{mydefinition}
+	\end{frame}
+	
+	\begin{frame}{}
+
+    
+		 
+
+\begin{mydefinition}[\cite{Fahd}]
+ The function $f$ with order $\mu$ in Caputo fractional derivative is defined as 
+\begin{eqnarray}
+\begin{split}
+    ^{C}D_{x}^\mu f(x) =& \frac{1}{\Gamma(m-\mu)}
+\int_{0}^{x} (x - \tau)^{m-\mu-1} f^m(\tau)d\tau. 
+\end{split}
+\end{eqnarray}
+\end{mydefinition}
+    \begin{mydefinition}[\cite{Gorenflo,Kibas}]  
+The Mittag-Leffler is defined as 
+\begin{eqnarray}
+E_\mu = \sum_{m=0}^\infty \frac{z^m}{\Gamma(\mu m+1)}, \mu >0 ,z \in C , m = 0,1.....
+\end{eqnarray}
+\end{mydefinition}
+
+	\end{frame}
+
+\begin{frame}{}
+ \begin{mydefinition}[\cite{Maitama}]
+ \noindent The Laplace type integral transform (Shehu transform) the set of functions are defined under the exponential order .
+
+\begin{align*}
+B  =  & \left \biggl[  f(x):\exists\; M,\eta_1,\eta_2 > 0,|f(x)|< M \ \ e^{ 
+    \left(\frac{|x|}{\eta_j}\right)} if \ \ x \in (-1)^j\times [0,\infty) \right]
+\end{align*}
+
+is defined by
+\label{10}
+\begin{eqnarray}
+\begin{split}
+    \mathscr{S}[f(x)] = F(s,r) =& \int_{0}^{\infty} e^ {\left(\frac{-sx}{r}\right)}f(x)dx\\ \quad
+=& \lim_{\mu\rightarrow{\infty}} \int_{0}^{\mu} e^ {\left(\frac{-sx}{r}\right)}f(x)dx, \\ \quad & r>0, s>0
+\end{split}
+\end{eqnarray}
+Where r, s $\in (\eta_1,\eta_2)$,
+if the limit of the integral exists, it converges. Otherwise, it diverges.  
+\end{mydefinition}
+
+
+\end{frame}
+
+
+
+\begin{frame}{}
+   \begin{mytheorem}[\cite{Maitama}]
+    \text{Properties of Shehu Transform}
+\begin{enumerate}
+    \item $\mathscr{S}[1] = \frac{r}{s}$
+    \item $\mathscr{S}[x]=\frac{r^2}{s^2}$
+    \item $\mathscr{S}[x^\mu]=\Gamma(\mu+1)\frac{r^{\mu+1}}{s^{\mu+1}},\mu>-1$
+    \item $\mathscr{S}[\mu f(x)+\beta g(x)]$=$\mu\mathscr{S}[f(x)]$+$\beta\mathscr{S}[g(x)]$
+\end{enumerate}
+       
+   \end{mytheorem}
+
+\begin{mydefinition}[\cite{Maitama}]
+Shehu transform of Caputo fractional derivative is 
+\label{def 7}
+\begin{eqnarray}
+\begin{split}
+\mathscr{S}[^C D_{x}^{\mu}f(x)] =& \left(\frac{s}{r}\right)^\mu \mathscr{S}[f(x)]-  \sum_{k=0}^{m-1} \left(\frac{s}{r}\right)^{\mu-k-1}     f^{(k)}(0), k= 0,1,2..    
+\end{split}
+\end{eqnarray}
+    
+\end{mydefinition}
+ 
+\end{frame}
+
+
+
+\begin{frame}{}
+\begin{mydefinition}[\cite{Khalil}]
+    The conformable fractional-order derivative is defined as follows :
+    \begin{eqnarray}
+    \label{3.1.1}
+        (D_\mu f)(x)=\lim_{\varepsilon \to 0} \frac{f(x+\varepsilon x^{1-\mu})-f(x)}{\varepsilon},  \ \ \forall \ x>0, \mu \ \epsilon \ (0,1]
+    \end{eqnarray}
+\end{mydefinition}
+
+
+\begin{mytheorem}[\cite{Yang}]
+\label{3.1.2}
+Let $\mu \ \epsilon \ (0.1]$ and \(f, g\) be $\mu$ - differentiable at a point $x > 0$, . 
+\begin{enumerate}
+    \item $D_\mu$($af+bg$)$=a(D_\mu f)+b(D_\mu g)$ for all a, b $\epsilon \  \mathbb{R}$,
+
+   
+
+    \item $D_\mu(f(x))=0$, for all constant function $f(x)=\lambda$,
+
+    \item $D_\mu(f(g))=f(D_\mu g)+g(D_\mu f)$,
+
+    \item $D_\mu \left(\frac{f}{g}\right)=\frac{g(D_\mu f)-f(D_\mu g)}{g^2}$,
+
+    \item If $f(x)$ is differentiable, then $D_\mu(f(x))=x^{1-\mu}\frac{d}{dx}f(x)$.
+\end{enumerate}
+
+\end{mytheorem}
+\end{frame}
+
+\begin{frame}
+    
+
+
+\begin{mydefinition}[\cite{Benattia}]
+\label{8}
+    Let  \(f : [0, \infty) \to \mathbb{R}\) be a real-valued function. Then, the CST of order \(\mu\) is defined by :
+    \begin{eqnarray}
+        \mathscr{S}_\mu(s,r) = \int_0^\infty \exp\left( -\frac{s x^\mu}{r\mu}  \right) f(x) x^{\mu-1} \,dx, \  \mu \in (0,1]
+    \end{eqnarray}
+ 
+\end{mydefinition}
+   \begin{mydefinition}[\cite{Benattia}]
+\label{Theorem 2.2}
+      Let \(f : [0, \infty) \to \mathbb{R}\) be a real-valued function and \  \(0 < \mu \leq 1\), then:
+\begin{eqnarray}
+\label{1.13}
+    \mathscr{S}_\mu \left[ D^\mu f(x) \right] = \frac{s}{r} \mathscr{S}_\mu(s,r) - f(0).
+\end{eqnarray}
+       
+   \end{mydefinition}
+\end{frame}
+
+
+\section{Chapter 2: Derivation using Geometric Brownian Motion to
+obtain Differential Equation for Fractional Delays}
+
+
+
+\begin{frame}{Chapter 2}
+\begin{block}{Option pricing techniques stochastic delay model with under Poisson jump}
+ 
+\end{block}
+\end{frame}
+
+\begin{frame}{Introduction}
+\justifying
+\begin{itemize}
+    \item The Black-Scholes framework assumes smooth price paths with constant volatility, which fails to capture real market behavior.
+    \item Stochastic delay differential equations (SDDEs) account for memory effects by linking current prices to past states.
+    \item  Poisson jump processes model sudden and unpredictable price changes caused by market shocks or news.
+    \item Most studies consider either delays or jumps separately, but not their combined effect.
+    \item Extend Black-Scholes by integrating both stochastic delays and Poisson jumps, offering a more realistic and accurate option pricing model  
+\end{itemize} 
+\end{frame}
+
+
+
+
+
+\begin{frame}{Poisson Process}
+         The most basic and very useful jump is the Poisson Process $M(t), t \in \mathbb{R}$ which is a counting process. The Poisson process has jump length +1 only and its path is constant in between two jumps. Also, the Poisson process starts at $M_0 = 0$. 
+         $M(t)$, jump time of Poisson Process:
+To evaluate the distribution of jump time $T_1$, $\mathbb{P}(T_t > t) \leftrightarrow \mathbb{P}(M_0 = 0)$.
+
+
+\begin{eqnarray}
+    \begin{split}
+        &\rightarrow P(M(t) = k) =\frac{ e^{-\lambda t} (\lambda t)^k}{k!}, \quad k \in \{0,1,2,\ldots\} \\
+&\rightarrow P(M(t) = 0) = \frac{ e^{-\lambda t}(\lambda t)^0}{0!} = e^{-\lambda t} 
+    \end{split}
+\end{eqnarray}
+\begin{align*}
+&T_t \text{ has an exponential distribution with parameters.The process} (Z_t)_{t \in \mathbb{R}^+} \\&\text{ is given by the probability sum:} 
+\end{align*}
+\begin{eqnarray}
+Z_t = Y_1 + Y_2 + \ldots + Y_n = \sum\limits_{k=1}^{N_t} Y_k, \quad t \geq 0    
+\end{eqnarray}
+
+
+\end{frame}
+
+
+
+\begin{frame}{Delayed option stock model}
+
+Consider an equity whose price $S(t)$ at any time $t$ satisfies the following stochastic delay differential equation:
+\begin{eqnarray}
+   \begin{split}
+        &dS(t) = f(t,S(t - a))dt + h(S(t - b))S(t)dU(t), \quad t \in [0,T] \\ \quad & S(t) = N(t)\ \ for\ \ t \in [-M,0]
+   \end{split}
+\end{eqnarray}
+
+
+    
+\end{frame}
+
+\begin{frame}{Extended Black-Scholes Equation with Stochastic Delay and Poisson Jumps}
+
+Option pricing in the context of a stochastic delay differential equation (SDDE) with Poisson jumps.
+
+ \begin{eqnarray}
+     P \approx \sum_{i=0}^{\infty} \frac{e^{-\lambda t} (\lambda t)^i}{i!} \left[ S(0) e^{R_i t} N(d_1^i) - E e^{-R_i t} N(d_2^i) \right]
+ \end{eqnarray}
+
+
+\begin{itemize}
+    \item $\lambda$: Jump intensity (average number of jumps per time unit)
+    \item $i$: Number of jumps
+    \item $L$: Average jump size
+    \item $\sigma^2$: Original diffusion variance
+    \item $\sigma_Q^2$: Variance of jump sizes
+    \item $S(0)$: Initial stock price
+    \item $E$: Strike price
+    \item $T$: Time to maturity
+\end{itemize}
+
+
+  
+  
+
+  
+\end{frame}
+
+\begin{frame}{}
+\begin{itemize}
+    \item Adjusted Drift
+\[
+R_i = R - \mu L + \delta + \frac{i \ln(1 + L)}{T}
+\]
+\item Adjusted Variance
+\[
+\sigma_i^2 = \sigma^2 + \frac{i \sigma_Q^2}{T}
+\]
+\item Black-Scholes d-values
+\[
+d_1^i = \frac{\ln\left(\frac{S(0)}{E}\right) + R_i T + \frac{1}{2} \sigma_i^2 T}{\sigma_i \sqrt{T}}, \quad
+d_2^i = d_1^i - \sigma_i \sqrt{T}
+\]
+\end{itemize}
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{Summary}
+\justifying
+\begin{itemize}
+    \item The proposed model formulates stock prices using an SDDE with a Poisson process to capture random jumps characterized by jump intensity ($\lambda$) and size (L). 
+    \item It extends Black-Scholes by introducing adjusted drift and variance terms to account for delays and jumps, with option prices derived via an infinite series incorporating these factors. 
+    \item The model aims to provide a more realistic framework for pricing options in volatile and illiquid markets, improving accuracy over traditional models that assume constant volatility and smooth price paths.
+\end{itemize}  
+
+\begin{block}{}
+     C. Vijayan and R. Manimaran,   \textbf{Option pricing techniques stochastic delay model with under
+Poisson jump; \textit{AIP Conference Proceedings}}, Vol 2852, no. 1, 2023,050012.
+		(\textbf{SNIP-0.291, SCOPUS})\\~\\
+\end{block}
+\end{frame}
+
+
+
+
+\section{Chapter 3: Solving Fractional Black-Scholes Partial Differential Equations by Shehu
+Decomposition Method}
+
+\begin{frame}{Chapter 3}
+\begin{block}{Solving Fractional Black-Scholes Partial Differential Equations by Shehu
+Decomposition Method}
+ 
+\end{block}
+\end{frame}
+
+\begin{frame}{Introduction}
+\begin{itemize}
+    \item In this chapter, we focus on solving the Fractional Black–Scholes Equation (FBSE) and the Generalized Fractional Black–Scholes Equation (GFBSE).
+    \item We employ the Shehu Decomposition Method (SDM), which combines Shehu transform with Adomian decomposition.
+    \item SDM is chosen for its computational simplicity, efficiency, and accuracy in handling fractional PDEs.
+\end{itemize}    
+\end{frame}
+
+
+
+
+
+
+
+
+
+\begin{frame}{Black-Scholes Equation}
+    
+The Black-Scholes equation for a European option is \cite{Ahmed1,Wilmott}:
+\begin{eqnarray}
+\label{3.1}
+    \frac{\partial V}{\partial t} + \frac{1}{2} \sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + rS \frac{\partial V}{\partial S} - rV = 0, \quad (S, t) \in \mathbb{R}^+ \times (0, T).
+\end{eqnarray}
+
+\begin{equannary}
+ \begin{itemize}
+        \item \(V(S,t)\) represents the option price as a function of asset price \(S\) and time \(t\).
+        \item $\sigma$ is the volatility.  
+        \item \(r\) is the risk-free interest rate.  
+        \item \(E\) is the strike price.  
+        \item  \(T\) is the maturity.  
+    \end{itemize}
+    
+\end{equannary}
+\end{frame}
+
+\begin{frame}{}
+    To reduce the number of terms in (\ref{3.1}) as well as making it dimensionless, let  
+\begin{eqnarray}
+    x = \ln \left( \frac{S}{E} \right), \quad \tau = \frac{\sigma^2}{2} (T - t), \quad V_c = E \nu(x, \tau).
+\end{eqnarray}
+
+Therefore, equation (\ref{3.1}) can be written as a simpler equation resembling a diffusion equation, i.e
+
+\begin{eqnarray}
+    \label{5.12}
+    \frac{\partial \nu}{\partial \tau} = \frac{\partial^2 \nu}{\partial x^2} + (K-1) \frac{\partial \nu}{\partial x} - K\nu, \quad 0 < \mu \leq 1 \quad 
+\end{eqnarray}
+
+
+
+Subject to the condition $\nu(x,0) = \max\{e^x - 1, 0\}$.\\
+
+Equation (\ref{3.1}) contains the parameter \( k \), where \( k \) represents a balance between the interest rate and the variability of stock returns, with the dimensionless time to expiry. The other four dimensionless parameters are the exercise price \( E \), expiry \( T \), volatility of the underlying asset \( \sigma \), and risk-free interest rate \( r \), as in the original problem.
+
+
+\end{frame}
+
+\begin{frame}{Shehu Decomposition Method}
+
+
+
+Consider the nonlinear fractional PDE:
+\[
+(D^\mu \nu)(x, \tau) + R\nu(x, \tau) + N\nu(x, \tau) = g(x, \tau), \quad 0 < \mu \leq 1
+\]
+Step 1: Applying the Shehu transform:
+\[
+S[(D^\mu \nu)] + S[R\nu + N\nu] = S[g]
+\]
+
+Step 2: Using properties of the Caputo derivative:
+\[
+S[\nu(x, \tau)] = \left(\frac{r}{s}\right)^\mu \sum_{m=0}^{n-1} \left(\frac{s}{r}\right)^{\mu - m -1} \nu^{(m)}(x, 0) + \left(\frac{r}{s}\right)^\mu S[g]-\left(\frac{r}{s}\right)^\mu S[R\nu + N\nu]
+\]
+
+Step 3: Inverse Shehu transform gives:
+\begin{equation*}
+\label{5.8}
+\begin{split}
+    \nu(x,\tau) =& S^{-1}\biggl[\left(\frac{r}{s}\right)^\mu\biggl( \sum_{m=0}^{n-1} \left(\frac{s}{r}\right)^{\mu-m-1} \nu^m(x,0)+ \mathscr{S}  [g]\biggl)\biggl] - \\ \quad & S^{-1}\biggl[\left(\frac{r}{s}\right)^\mu \mathscr{S}[R]+[\mathscr{N}]\biggl]
+\end{split}
+\end{equation*}
+\end{frame}
+
+\begin{frame}{}
+   Step 4:  Decomposing:
+\[
+\nu(x, \tau) = \sum_{m=0}^{\infty} \nu_m(x, \tau), \
+N\nu = \sum_{m=0}^{\infty} A_m, \
+A_m = \frac{1}{m!} \frac{d^m}{d\lambda^m} \left. N\left( \sum_{n=0}^{\infty} \lambda^n \nu_n \right) \right|_{\lambda=0}
+\]
+
+Step 5: Substitute into main equation and compare terms to build recurrence:
+\begin{equation*}
+    \begin{split}
+\sum \nu_m = &S^{-1}\biggl[\left(\frac{r}{s}\right)^\mu\biggl( \sum_{m=0}^{n-1} \left(\frac{s}{r}\right)^{\mu-m-1} \nu^m(x,0)+ \mathscr{S}  [g]\biggl)\biggl] - \\ \quad & S^{-1}\left[ \left(\frac{r}{s} \right)^\mu S \left( R\sum \nu_m + \sum A_m \r.,ight) \right]
+    \end{split}
+\end{equation*}
+
+Final solution:
+\[
+\nu(x, \tau) = \lim_{n \to \infty} \sum_{m=0}^{n} \nu_m(x, \tau)
+\]
+\end{frame}
+
+    
+\end{frame}
+
+
+
+
+
+\begin{frame}{Fractional Black-Scholes Equation}
+ The fractional Black-Scholes equation being solved by Shehu decomposition method
+
+
+\begin{eqnarray}
+    \label{5.12}
+    \frac{\partial^\mu \nu}{\partial \tau^\mu} = \frac{\partial^2 \nu}{\partial x^2} + (K-1) \frac{\partial \nu}{\partial x} - K\nu, \quad 0 < \mu \leq 1 \quad
+\end{eqnarray}
+
+
+Subject to the condition $\nu(x,0) = \max\{e^x - 1, 0\}$.
+
+Using the Shehu decomposition method, the fractional Black-Scholes equation (\ref{5.12}) has the following solution:
+
+\begin{eqnarray}
+      \begin{split}
+          \nu(x,\tau) &= \sum_{m=0}^k \nu_m(x,\tau) = \max\{e^x - 1,0\}E_\mu(-K\tau^\mu)+ \\ \quad &\max\{e^x,0\}(1 - E_\mu(-K\tau^\mu))
+      \end{split}
+\end{eqnarray}
+
+
+    
+\end{frame}
+
+\begin{frame}{Generalized Fractional Black - Scholes Equation}
+ The generalized fractional Black-Scholes equation being solved by Shehu  decomposition method
+
+ \begin{eqnarray}
+     \label{5.16}
+    \frac{\partial^\mu \nu}{\partial \tau^\mu}  = 0.08(2+\sin x)^2 x^2 \frac{\partial^2 \nu}{\partial x^2} + 0.06x \frac{\partial \nu}{\partial x} - 0.06\nu, \quad 0 < \mu \leq 1
+ \end{eqnarray}
+
+Subject to $\nu(x,0) = \max\{x-25e^{-0.06}, 0\}$. 
+Using the Shehu decomposition method, the fractional Black-Scholes equation (\ref{5.16}) has the following solution:
+
+\begin{eqnarray}
+    \begin{split}
+        \nu(x,\tau) &= \sum_{m=0}^k \nu_m(x,\tau) = \max\{x-25e^{-0.06},0\}E_\mu(0.06\tau^\mu) \\ \quad &+ x\{1-E_\mu(0.06\tau^\mu)\} 
+    \end{split}
+\end{eqnarray}
+
+\end{frame}
+
+
+
+\begin{frame}{Summary}
+    \begin{itemize}
+         
+        \item The results demonstrate that Shehu Adomian Decomposition provides an effective approach for obtaining solutions to fractional Black-Scholes equations and generalized fractional Black-Scholes equation.
+        \item The Shehu Adomian Decomposition Method  is an efficient and straightforward technique for differential equations.
+        \item  The method is flexible and can be extended to other fractional PDEs 
+    \end{itemize}
+
+    \begin{block}{}
+        C. Vijayan and R. Manimaran, \textbf{Solving Fractional Black-Scholes Partial Differential Equation by Shehu Decomposition Method} :  \textit{Computational Methods for Differential Equations} \textbf{(Communicated)}
+    \end{block}
+\end{frame}
+
+\section{Chapter 4: Application of Homotopy Analysis
+Shehu Transform Method for Fractional
+Black-Scholes Equation}
+
+
+\begin{frame}{Chapter 4}
+\begin{block}{Application of Homotopy Analysis Shehu Transform Method for Fractional
+Black-Scholes Equation}
+    
+\end{block}
+    
+\end{frame}
+
+\begin{frame}{Introduction}
+\justifying
+\begin{itemize}
+    \item In this chapter, we apply the Homotopy Analysis Shehu Transform Method (HASTM) to solve the Fractional Black-Scholes Equation (FBSE), leveraging a convergence control parameter to enhance accuracy and efficiency.
+    \item We compare HASTM results with the classical Black-Scholes model (BSM) and other fractional methods, including Homotopy Analysis Method (HAM), Homotopy Perturbation Method (HPM), and Elzaki Transform Homotopy Perturbation Method (ETHPM), to evaluate its performance.
+    \item We test the model using real market data from TCS and Reliance options across in-the-money (ITM), at-the-money (ATM), and out-of-the-money (OTM) scenarios to assess practical applicability.
+    \item We analyze how different fractional orders (µ = 0.92–1.00) affect option pricing accuracy, finding that µ  aligns best with ITM/ATM market prices.
+\end{itemize}   
+\end{frame}
+
+
+	
+	
+
+\begin{frame}{Fractional Black-Scholes Equation}
+
+\begin{block}{Fractional Black-Scholes Equation \cite{Saratha}}
+\begin{eqnarray}
+    \label{2.16}
+    \begin{split}
+        &\frac{\partial^\mu \nu (x,\tau)}{\partial \tau^\mu} = \frac{\partial^2 \nu (x,\tau)}{\partial x^2} 
++ (K-1) \frac{\partial \nu (x,\tau)}{\partial x} - K \nu(x,\tau), \quad 0<\mu\leq 1\\
+&\text{with the initial condition} \ \   \nu(x,0) = max(e^x-1,0).
+    \end{split}
+\end{eqnarray}
+\end{block}
+
+
+
+%\begin{block}{Generalized Fractional Black-Scholes Equation \cite{Saratha}}
+%\begin{eqnarray}
+%\label{2.33}
+ %   \begin{split}
+   % \frac{\partial ^\mu \nu (x,\tau)}{\partial \tau^\mu}+0.08(2+sinx)^2x^2\frac{\partial ^2 \nu (x,\tau)}{\partial x^2}+0.06x & \frac{\partial \nu (x,\tau)}{\partial x} \\ \quad -0.06\nu (x,\tau) , \ \ 
+%& 0<\mu\leq 1 \\
+%\text{with the initial condition} \ \  \nu(x,0)=max(x-25e^{-0.06},0)
+%\end{split}    
+%\end{eqnarray}
+
+%\end{block}
+
+
+    
+\end{frame}
+	
+	\begin{frame}{Homotopy Analysis Shehu Transform Methos (HASTM)}
+
+\textbf{Governing Equation:}
+\begin{equation*}
+(D^\mu \nu)(x,\tau) + R\nu(x,\tau) + \mathscr{N}\nu(x,\tau) = g(x,\tau), \quad 0 < \mu \leq 1
+\end{equation*}
+
+\textbf{Step 1 - Apply Shehu Transform:}
+\begin{equation*}
+\mathscr{S}[\nu(x,\tau)] = \left(\frac{r}{s}\right)^\mu \sum_{k=0}^{m-1} \left(\frac{s}{r}\right)^{\mu-k-1} \nu^k(x,0) 
++ \left(\frac{r}{s}\right)^\mu \mathscr{S}[g - R\nu - \mathscr{N}\nu]
+\end{equation*}
+
+\textbf{Step 2 - Construct Homotopy:}
+\begin{equation*}
+(1-q)\mathscr{S}[\Psi(x,\tau;q) - \nu_0(x,\tau)] = hq H(x,\tau) N[\Psi(x,\tau;q)]
+\end{equation*}
+
+\textbf{Where:}
+\begin{itemize}
+    \item \( q \in [0,1] \): embedding parameter
+    \item \( h \neq 0 \): auxiliary parameter
+    \item \( H(x,\tau) \): auxiliary function
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+
+\textbf{Step 3 - \(m^{\text{th}}\)-Order Deformation Equation:}
+\begin{equation*}
+\mathscr{S}[\nu_m(x,\tau) - \chi_m \nu_{m-1}(x,\tau)] = h H(x,\tau) R_m(\vec{\nu}_{m-1},x,\tau)
+\end{equation*}
+
+\textbf{Step 4 - Apply Inverse Shehu Transform:}
+\begin{equation*}
+\nu_m(x,\tau) = \chi_m \nu_{m-1}(x,\tau) + \mathscr{S}^{-1}[h H(x,\tau) R_m(\vec{\nu}_{m-1},x,\tau)]
+\end{equation*}
+
+\textbf{Final Solution:}
+\begin{equation*}
+\nu(x,\tau) = \sum_{m=0}^{\infty} \nu_m(x,\tau)
+\end{equation*}
+
+\end{frame}
+
+   
+   
+
+    \begin{frame}{Numerical example }
+\begin{block}{}
+\begin{eqnarray}
+    \label{42}
+    \begin{split}
+        &\frac{\partial^\mu \nu (x,\tau)}{\partial \tau^\mu} = \frac{\partial^2 \nu (x,\tau)}{\partial x^2} 
++ (K-1) \frac{\partial \nu (x,\tau)}{\partial x} - K \nu(x,\tau), \quad 0<\mu\leq 1\\
+& \text{with the initial condition $\nu(x,0)$ = max$(e^x-1,0)$.}
+    \end{split}
+\end{eqnarray}
+\end{block}
+
+\\
+Applying homotopy analysis shehu transform method, the fractional Black-Scholes equation (\ref{42}) is \begin{equation}
+\small
+     \begin{split}
+             V_C(S,t)&=E\nu(x,\tau)\\ 
+        &=E\left[max\left(\frac{S}{E}-1,0\right)e^{-\frac{2r}{\sigma^2}{\left(\frac{\sigma^2}{2}(T-t)\right)^\mu}}\right] \\ 
+        &+E\left[max\left(\frac{S}{E},0\right)\left (1-e^{-\frac{2r}{\sigma^2}{\left(\frac{\sigma^2}{2}(T-t)\right)^\mu}}\right)\right]
+     \end{split}
+ \end{equation}
+    \end{frame}
+
+
+%\begin{frame}{Numerical example II}
+%\begin{block}{}
+%\begin{eqnarray}
+%\label{29}
+%\begin{split}
+ %   \frac{\partial ^\mu \nu (x,\tau)}{\partial \tau^\mu}+0.08(2+sinx)^2x^2\frac{\partial ^2 \nu (x,\tau)}{\partial x^2}+0.06x & \frac{\partial \nu (x,\tau)}{\partial x} \\ \quad -0.06\nu (x,\tau) , \ \ 
+%& 0<\mu\leq 1 
+%\end{split}
+%\end{eqnarray}
+%\end{block}
+
+%with the initial condition $\nu(x,0)=max(x-25e^{-0.06},0)$.\\
+%Applying homotopy analysis shehu transform method, the generalized fractional Black-Scholes equation  (\ref{29}) is \begin{equation}
+%\small
+ %     \begin{split}
+  %     V_C(S,t)&=E\nu(x,\tau) \\ \quad
+   %      V_C(S,t)&=E\left[\frac{S}{E}\left(1-e^{-0.06{\left(\frac{\sigma^2}{2}(T-t)\right)^\mu}}\right)\right]
+    %     \\\quad & +E\left[ max\left(\frac{S}{E}-25e^{-0.06}\right)\right]e^{-0.06{\left(\frac{\sigma^2}{2}(T-t)\right)^\mu}}
+     %\end{split}
+ %\end{equation}
+   % \end{frame}
+
+
+    \begin{frame}{Result \& Discussion}
+        \centering
+        \begin{table*}
+\caption{\hspace{10} Table 1: The variables values} 
+\vspace{0.5in}
+\begin{tabular}{ccccc}
+\hline
+\textbf{Variables} & \hspace{5} \textbf{Describtion} & \hspace{15} \textbf{Value}\\
+\hline
+
+$\mu$ & Fractional order  \hspace{10} & 0.92, 0.94, 0.96, 0.98 \\
+
+\(S\) & Stock price & 125, 150, 175, 200, 225\\
+\(E\) & Exercise price & 160\\
+
+\(r\) & Risk-free interest rate & 5\% \\
+ 
+\(T\) & Time to expiry in month & 6, 15\\
+$\sigma$ & Voltality & 4\%\\
+\hline
+\end{tabular}
+\end{table*}
+    \end{frame}
+
+
+\begin{frame}{Fractional Black-Scholes Equation}
+    \begin{figure*}
+    \begin{minipage}[1]{0.39\linewidth}
+        \centering    
+    \includegraphics[width=\linewidth]{CH2-3.png}\par
+    \caption{Figure 1: The result of HASTM and BSM  with $\mu$ = 0.92, 0.94, 0.96, 0.98 and \(T\) = 6 Months.}
+    \end{minipage}\hfill
+    \begin{minipage}{0.39\linewidth}
+        \includegraphics[width=\linewidth]{CH2-4.png}\par
+    \caption{Figure 2: The result of HASTM and BSM  with $\mu$ = 0.92, 0.94, 0.96, 0.98 and \(T\) = 1.3 Years.}
+    \end{minipage}
+\end{figure*}
+
+\end{frame}
+
+
+   
+
+
+
+
+\begin{frame}{}
+\centering
+    \begin{table*}
+\caption{Table 2: Absolute error for the exact solution and the solution of fractional Black-Scholes equation.                 \hspace{10} } 
+\begin{tabular}{cccccc}
+\hline
+$\textcolor{black}{\tau}$ & \hspace{10} $\textcolor{black}{\nu(x,\tau)}$ & \hspace{15} \textbf{Exact} &\hspace{2} \textbf{Absolute error}\\
+\hline
+0  & 147.413159102577  &  147.4131591025766 & 4 $\textcolor{black}{\times 10^{-13}}$\\
+
+0.2     & 147.743825769243  &  147.7428390565409 & 9.867127020$\textcolor{black}{\times 10^{-4}}$\\
+
+0.4   &  147.978492435910  &  147.9638301384593 & 0.0146622974506\\
+
+0.6   & 148.181159102577 &  148.1119648906644 & 0.0691942119126 \\
+
+0.8   & 148.415825769243 &   148.2112625845819 & 0.2045631846610 \\
+
+1  & 148.746492435910  &  148.2778238193399  & 0.4686686165700 \\
+\hline
+\end{tabular}
+\end{table*}
+\end{frame}
+
+%\begin{frame}{Generalized Fractional Black-Scholes Equation}
+ %   \begin{figure*}
+  %  \begin{minipage}{0.39\linewidth}
+   %     \centering    
+    %    \includegraphics[width=\linewidth]{CH2-11.png}\par
+    %\caption{Figure 3: The result of HASTM and BSM  with $\mu$ = 0.92, 0.94, 0.96, 0.98 and \(T\) = 6 Months.}
+    %\end{minipage}\hfill
+    %\begin{minipage}{0.39\linewidth}
+     %   \includegraphics[width=\linewidth]{CH2-12.png}\par
+%    \caption{Figure 4: The result of HASTM and BSM  with $\mu$ = 0.92, 0.94, 0.96, 0.98 and \(T\) = 1.3 Years.}
+ %   \end{minipage}
+%\end{figure*}
+
+%\end{frame}
+
+%\begin{frame}{}
+ %   \begin{table*}
+  %  \small
+%\caption{Table 4: The comparison  of HASTM with other methods. When $\mu = 0.92$.} 
+%\begin{tabular}{ccccccc}
+%\hline
+ %& \hspace{15} $\textbf{HASTM}$ & \hspace{17} $\textbf{HAM}$\\
+%\hline
+
+%Data & S = 125 \hspace{5} S = 175\hspace{14} S=225 \hspace{10} & S = 125 \hspace{5} S = 175\hspace{14} S=225 \hspace{10} \\
+%\hline
+%t=6 & 0.3469  \hspace{10} -0.1737 \hspace{10} -0.8118 & 0.3469  \hspace{10} -0.1737\hspace{13} -0.8118\\
+%t=15 & 0.8379 \hspace{10}  -0.4208 \hspace{10} -1.9701  & 0.8379 \hspace{10}  -0.4208 \hspace{10} -1.9701\\
+
+%t=18 & 0.9930 \hspace{10} -0.4991 \hspace{10} -2.3381 & 0.9930% \hspace{10}  -0.4991 \hspace{10} -2.3381 \\
+%\hline
+
+
+%& \hspace{20} $\textbf{HPM}$ & \hspace{15} $\textbf{ETHPM}$\\
+%\hline
+
+%Data & S = 125 \hspace{5} S = 175\hspace{14} S=225 \hspace{10} & S = 125 \hspace{5} S = 175\hspace{14} S=225 \hspace{10} \\
+%\hline
+%t=6 & 0.3469  \hspace{10} -0.1737 \hspace{10} -0.8118 & 0.3469  \hspace{10} -0.1737\hspace{13} -0.8118\\
+%t=15 & 0.8379 \hspace{10}  -0.4208 \hspace{10} -1.9701  & 0.8379 \hspace{10}  -0.4208 \hspace{10} -1.9701\\
+
+%t=18 & 0.9930 \hspace{10} -0.4991 \hspace{10} -2.3381 & 0.9930 \hspace{10}  -0.4991 \hspace{10} -2.3381 \\
+%\hline
+%\end{tabular}
+%\end{table*}
+%\end{frame}
+
+%\begin{frame}{}
+%\centering
+ %   \begin{table*}
+  %  \small
+%\caption{Table 5: Absolute error for the exact solution and fractional solution of generalized fractional Black-Scholes equation.} 
+%\begin{tabular}{cccccc}
+%\hline
+%$\textcolor{black}{\tau}$ & \hspace{10} $\textcolor{black}{\nu(x,\tau)}$ & \hspace{18} \textbf{Exact} &\hspace{2} \textbf{Absolute error}\\
+%\hline
+%0  & \hspace{30} 0  & \hspace{30} 0   &\hspace{30} 0 \\
+
+%0.2     & -0.00603614443303890 &  -0.0060361440 & -4.33038824$\textcolor{black}{\times 10^{-10}}$\\
+
+%0.4   &  -0.01214515894531076 &   -0.0121451520 & -6.94531076$\textcolor{black}{\times 10^{-9}}$  \\
+
+%0.6   & -0.01832792324546184  &  -0.0183278880 & -3.52454618$\textcolor{black}{\times 10^{-8}}$   \\
+
+%0.8   & -0.02458532766223531 &   -0.0245852160  & -1.11662230$\textcolor{black}{\times 10^{-7}}$  \\
+
+%1  &  -0.03091827327267982  &  -0.0309180   & -2.73272679$\textcolor{black}{\times 10^{-7}}$  \\
+
+
+%hline
+%\end{tabular}
+%\end{table*}
+%\end{frame}
+
+\begin{frame}{Comparision of BSM and HASTM Fractional Model}
+    
+\textbf{TCS Option Pricing Results}\\
+\begin{table*}
+\centering
+\caption{ Table 3: TCS: Market vs BSM vs HASTM Fractional Model Prices} \hspace{50}\\~\\
+\begin{tabular}{lccccccc}
+\hline
+\textbf{Scenario} & \textbf{Market} & \textbf{BSM} & \textbf{0.92} & \textbf{0.94} & \textbf{0.96} & \textbf{0.98} & \textbf{1.00} \\
+\hline
+ITM (3400) & 67.9 & 70.5 & 65.4 & 66.1 & 66.7 & 67.3 & 70.5 \\
+ATM (3420) & 90.9 & 92.0 & 88.6 & 89.7 & 90.5 & 91.3 & 92.0 \\
+OTM (3500) & 55.5 & 53.5 & 50.3 & 51.2 & 52.0 & 52.7 & 53.5 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\vspace{0.5cm}
+
+\textbf{Reliance Option Pricing Results}\\
+\begin{table*}
+\centering
+\caption{Table 4: Reliance: Market vs BSM vs HASTM Fractional Model Prices}\\~\\
+\begin{tabular}{lccccccc}
+\hline
+\textbf{Scenario} & \textbf{Market} & \textbf{BSM} & \textbf{0.92} & \textbf{0.94} & \textbf{0.96} & \textbf{0.98} & \textbf{1.00} \\
+\hline
+ITM (1500) & 48.25 & 45.0 & 42.6 & 43.2 & 43.8 & 44.4 & 45.0 \\
+ATM (1520) & 36.2 & 32.8 & 29.9 & 30.6 & 31.2 & 31.8 & 32.8 \\
+OTM (1560) & 18.7 & 16.6 & 14.5 & 15.2 & 15.7 & 16.2 & 16.6 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\end{frame}
+
+
+\begin{frame}
+    \begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black]
+Across ITM and ATM scenarios for both TCS and Reliance, fractional order $\mu=0.98–1.00$ provides option prices closest to market values, aligning with the standard BSM model. For OTM options, lower $\mu$ values (0.94–0.96) produce prices closer to market premiums, indicating that fractional memory effects better capture implied volatility skew. Thus, optimal $\mu$ calibration within [0.94–1.00], depending on moneyness, enhances the practical applicability of the HASTM fractional model for real market option valuation.
+\end{tcolorbox}
+\end{frame}
+
+
+\begin{frame}
+\centering
+    \begin{table*}
+\centering
+\caption{Table 5: Comparison of Iterations and Convergence Speed for Various Methods Applied to FBSE}\\~\\
+\begin{tabular}{p{3.5cm}ccp{3cm}}
+\hline
+\textbf{Method} & \textbf{Iterations} & \textbf{Convergence Speed} \\
+\hline
+ HAM & 4–5 & Moderate  \\
+
+ HASTM & \textbf{2–3} & \textbf{Fastest} \\
+
+ETHPM  & 3–4 & Fast  \\
+
+HPM & 4–6 & Slow \\
+\hline
+\end{tabular}
+\end{table*}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+\begin{frame}{Summary}
+\begin{itemize}
+    \item We apply the Homotopy Analysis Shehu Transform Method (HASTM) to solve the Fractional Black-Scholes Equation (FBSE), utilizing a convergence control parameter for improved accuracy and efficiency.
+    \item We compare HASTM results with the classical Black-Scholes model (BSM) and other fractional methods (HAM, HPM, ETHPM), demonstrating HASTM’s superior precision and convergence speed (2–3 iterations).
+    \item We test HASTM using real market data from TCS and Reliance options, evaluating performance across in-the-money (ITM), at-the-money (ATM), and out-of-the-money (OTM) scenarios.
+    \item We analyze the impact of fractional orders (µ = 0.92–1.00) on pricing accuracy, finding µ = 0.98–1.00 best for ITM/ATM and µ = 0.94–0.96 for OTM, capturing volatility skew effectively.   
+\end{itemize} 
+
+
+\end{frame}
+
+
+
+
+
+
+	
+	\begin{frame}
+
+    \begin{block}{}
+         C. Vijayan and R. Manimaran,  \textbf{Application of Homotopy Analysis Shehu Transform Method
+for Fractional Black - Scholes Equation; \textit{IAENG International Journal of Applied Mathematics}},  Vol.
+52, no. 2, 2023, pp. \text{743-756}.(\textbf{SNIP-0.689, SCOPUS})
+    \end{block}
+	\end{frame}
+
+\section{Chapter 5:  Fractional Black- Scholes Equation described by the Conformable Fractional Derivative with Three Different Method}
+
+
+\begin{frame}{Chapter 5}
+\begin{block}{Chapter 5:  Fractional Black- Scholes Equation described by the Conformable Fractional Derivative with Three Different Method}
+    
+\end{block}
+    
+\end{frame}
+
+\begin{frame}{Introduction}
+    \begin{itemize}
+        \item We solve the fractional Black-Scholes equation (FBSE) using the conformable fractional derivative, a computationally efficient alternative to Caputo and Riemann-Liouville derivatives, to model option pricing with reduced reliance on historical data.
+        \item We apply three numerical methods—Conformable Variational Iteration Method (C-VIM), Conformable Reduced Differential Transform Method (CRDTM), and Conformable Homotopy Analysis Method (CHAM)—to solve both standard and generalized FBSE.
+        \item We compare the accuracy, convergence, and efficiency of C-VIM, CRDTM, and CHAM against exact solutions to evaluate their effectiveness in capturing market behaviors.
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+\begin{frame}{Black-Scholes Equation}
+
+\begin{block}{Fractional Black-Scholes Equation \cite{Saratha}}
+\begin{eqnarray}
+    \small
+\label{2.16}
+    \begin{split}
+        &\frac{\partial^\mu \nu (x,\tau)}{\partial \tau^\mu} = \frac{\partial^2 \nu (x,\tau)}{\partial x^2} 
++ (K-1) \frac{\partial \nu (x,\tau)}{\partial x} - K \nu(x,\tau), \quad 0<\mu\leq 1\\
+&\text{with the initial condition} \hspace{3} \nu(x,0) = max(e^x-1,0).
+    \end{split}
+\end{eqnarray}
+\end{block}
+
+
+
+\begin{block}{Generalized Fractional Black-Scholes Equation \cite{Saratha}}
+\begin{eqnarray}
+\small
+\label{2.33}
+    \begin{split}
+    \frac{\partial ^\mu \nu (x,\tau)}{\partial \tau^\mu}+0.08(2+sinx)^2x^2\frac{\partial ^2 \nu (x,\tau)}{\partial x^2}+0.06x & \frac{\partial \nu (x,\tau)}{\partial x} \\ \quad -0.06\nu (x,\tau) , \ \ 
+& 0<\mu\leq 1 \\
+\text{with the initial condition }\nu(x,0)=max(x-25e^{-0.06},0)
+\end{split}    
+\end{eqnarray}
+
+
+\end{block}
+
+
+    
+\end{frame}
+
+
+
+	\begin{frame}{Conformable Variational Iteration Method (CVIM)}
+		
+
+\textbf{Governing Equation:}
+\begin{equation*}
+(_\tau D_\mu \nu)(x,\tau) + R\nu + \mathscr{N}\nu = g(x,\tau), \quad n < \mu \leq n+1
+\end{equation*}
+
+\textbf{Step 1 - Convert to Conformable Form:}
+\begin{equation*}
+\tau^{[\mu]-\mu} \frac{\partial^{[\mu]}\nu}{\partial \tau^{[\mu]}} + R(\nu) + \mathscr{N}(\nu) = g(x,\tau)
+\end{equation*}
+
+\textbf{Step 2 - Construct Correction Functional:}
+\begin{equation*}
+\nu_{n+1}(x,\tau) = \nu_n + \int_0^\tau \lambda(\phi) \left[ \phi^{[\mu]-\mu} \frac{\partial^{[\mu]} \nu_n}{\partial \phi^{[\mu]}} + R(\nu_n) + \mathscr{N}(\tilde{\nu}_n) - g \right] d\phi
+\end{equation*}
+
+\end{frame}
+
+
+\begin{frame}
+
+\textbf{Step 3 - Apply Variation \(\delta\):}
+\begin{itemize}
+  \item Restricted variation: \(\delta \tilde{\nu}_n = 0\)
+  \item Lagrange multiplier conditions:
+  \[
+  \lambda'(\phi)\big|_{\phi = \tau} = 0,\quad \lambda(\phi)\big|_{\phi = \tau} = -1
+  \]
+\end{itemize}
+
+\textbf{Step 4 - Updated Correction Equation:}
+\begin{equation*}
+\delta \nu_{n+1} = \delta \nu_n - \int_0^\tau \left[ \phi^{[\mu]-\mu} \frac{\partial^{[\mu]} \nu_n}{\partial \phi^{[\mu]}} + R(\nu_n) + \mathscr{N}(\tilde{\nu}_n) - g \right] d\phi
+\end{equation*}
+
+\textbf{Final Solution:}
+\[
+\nu(x,\tau) = \lim_{n \to \infty} \nu_n(x,\tau)
+\]
+
+\end{frame}
+    
+	\begin{frame}
+		{Conformable Fractional Reduced Differential Transform Method (CRDTM)}
+
+
+In this context, the original function is denoted as the lowercase $\nu(x, \tau)$, whereas the CFRDT function is represented by the uppercase $\nu_j^\mu(x)$.
+\begin{mydefinition}[\cite{Acan}]  \label{3.11}
+ Let us consider that $f(x, \tau)$ is a infinitely partially to $\mu$ differentiable
+around zero with respect to $\tau$ then, Conformable Reduced Differential Transform Method of $f(x, \tau)$ is given as 
+\begin{eqnarray}
+    f_j^\mu(x)=\frac{1}{\mu^jj!}[({_\tau D_\mu}^{(j)}f]_{\tau=\tau_0}
+\end{eqnarray}
+\end{mydefinition}
+
+Where ${_\tau D_\mu}^{(j)}= \underbrace {$({_\tau D_\mu}, {_\tau D_\mu},.....{_\tau D_\mu})f(x,\tau)$}_\text{j times}$, and j is a non-negative integer.
+	\end{frame}
+
+\begin{frame}
+    \begin{mydefinition}[\cite{Acan}]  \label{3.12}
+    Let $f_j^\mu(x)$ be the Conformable Reduced Differential Transform Method of $f(x,\tau)$. The inverse Conformable Reduced Differential Transform Method for $f_j^\mu(x)$ by 
+    \begin{eqnarray}
+        f(x,\tau)=\sum_{j=0}^\infty f_j^\mu(x)(\tau-\tau_0)^{\mu_j}=\sum_{j=0}^\infty \frac{1}{\mu^j j!}[{_\tau D_\mu}^{(j)}f]_{\tau=\tau_0}(\tau-\tau_0)^{\mu_j}
+    \end{eqnarray}
+\end{mydefinition}
+
+Let us define the Conformable Reduced Differential Transform Method for the initial conditions concerning integer order derivatives as
+\begin{eqnarray}
+    \nu_j^\mu(x) =
+    \begin{cases}
+      \frac{1}{(\mu_j)!} \left[\frac{\partial^{\mu_j}}{\partial \tau ^{\mu_j}} \nu(x,\tau)\right]_{\tau=\tau_0}& if $\mu_j \in \mathcal{Z^+}$ for j = 0,1,2,..\left(\frac{n}{\mu}-1\right)\\
+      0 & if $\mu_j \notin \mathcal{Z^+}$ 
+    \end{cases}    
+\end{eqnarray}
+
+The order of the conformable fractional PDE is n.
+On considering the transformation of the initial condition as $\nu_0^\mu(x)=f(x)$
+\end{frame}
+
+\begin{frame}
+
+\begin{equation}
+    \nu(x,0) = f(x)
+\end{equation}
+
+    Using a straight forward iterative approach, the $\nu_j^\mu(x)$, j = 1, 2, 3, ..., n can be computed. The approximation solution is obtained by performing the inverse transformation on $[\nu_j^\mu(x)]_{j=0}^{n}$.
+
+\begin{equation}
+\label{3.15}
+    \overline{\nu}_n(x,\tau)=\sum_{j=0}^n \nu_j^\mu(x)\tau^{j \mu}
+\end{equation}
+
+As a result, the CFRDTM leads to the following solution.
+\begin{equation}
+    \nu(x,\tau)=\lim_{n \to \infty}\overline{\nu}_n(x,\tau)
+\end{equation}
+\end{frame}
+	\begin{frame}{Conformable Fractional Homotopy Analysis Method (CHAM) }
+		
+
+\textbf{Nonlinear Equation:} 
+\[
+\mathscr{N}[\nu(x,\tau)] = 0
+\]
+
+\textbf{Zero-order deformation equation:}
+\[
+(1-q)L[\Psi(x,\tau;q)-\nu_0(x,\tau)] = qhH(x,\tau)\mathscr{N}[\Psi(x,\tau;q)]
+\]
+\begin{itemize}
+    \item \(q \in [0,1]\): embedding parameter
+    \item \(h \neq 0\): auxiliary parameter
+    \item \(H(x,\tau) \neq 0\): auxiliary function
+    \item \(L\): auxiliary linear operator 
+\end{itemize}
+
+\textbf{Initial \& Final Conditions:}
+\[
+\Psi(x,\tau;0)=\nu_0(x,\tau), \quad \Psi(x,\tau;1)=\nu(x,\tau)
+\]
+
+\end{frame}
+
+\begin{frame}{}
+
+\textbf{Series Expansion:}
+\[
+\Psi(x,\tau;q) = \nu_0(x,\tau) + \sum_{m=1}^{\infty} \nu_m(x,\tau) q^m
+\]
+\[
+\nu_m(x,\tau) = \frac{1}{m!} \left. \frac{\partial^m \Psi}{\partial q^m} \right|_{q=0}
+\]
+
+\textbf{mth-order Deformation Equation:}
+\[
+L[\nu_m - \chi_m \nu_{m-1}] = h H(x,\tau) R(\Vec{\nu}_{m-1},x,\tau)
+\]
+\[
+\chi_m =
+\begin{cases}
+0 & m \leq 1 \\
+1 & m > 1
+\end{cases}
+\quad 
+R = \frac{1}{(m-1)!} \frac{\partial^{m-1} \mathscr{N}[\Psi]}{\partial q^{m-1}} \Big|_{q=0}
+\]
+
+\textbf{Approximate Solution:}
+\[
+\nu_m(x,\tau) = \sum_{j=0}^{m-1} \nu_j(x,\tau)
+\]
+
+\end{frame}
+
+\begin{frame}{Numerical example I}
+%\renewcommand{\arraystretch}{0.75}
+\begin{block}{ }
+\begin{eqnarray}
+    \small
+\label{3.28}
+    \begin{split}
+        &\frac{\partial^\mu \nu (x,\tau)}{\partial \tau^\mu} = \frac{\partial^2 \nu (x,\tau)}{\partial x^2} 
++ (K-1) \frac{\partial \nu (x,\tau)}{\partial x} - K \nu(x,\tau), \quad 0<\mu\leq 1\\
+&\text{with the initial condition} \hspace{3} \nu(x,0) = max(e^x-1,0).
+    \end{split}
+\end{eqnarray}
+\end{block}
+
+Using the  Conformable Variational Iteration Method (C-VIM) the recursive solution to the Eq.  (\ref{3.28}) is \begin{eqnarray} \nonumber
+     %\begin{split} 
+         \nu(x,\tau)&=&\lim_{m \to \infty} \nu_m(x,\tau) \\ \nonumber
+         &=&max\{e^x-1,0\}+K[max \{e^x,0\} \\ \nonumber
+        && -max\{e^x-1,0\}]  \times\left[3\tau-\frac{3\tau^{2-\mu}}{2-\mu}-\frac{3K\tau^2}{2}+\frac{K^2\tau^3}{6}\right. \\
+        &&\left. +
+        \frac{K\tau^{3-\mu}}{(2-\mu)(3-\mu)}  +\frac{K\tau^{3-\mu}}{3-\mu}+\frac{\tau^{3-2\mu}}{3-2\mu}+\cdots\right] 
+  %\end{split}
+\end{eqnarray}
+\end{frame}
+
+\begin{frame}
+    Similarly applying , Conformable Reduced Differential Transform Method (CRDTM), and Conformable Homotopy Analysis Method (CHAM) technique, the recursive solution to the Eq. (\ref{3.28})  is \begin{equation}
+    \nu(x,\tau)=\left(1-e^{\frac{-k\tau^\mu}{\mu}}\right) max\{e^x,0\}+e^{\frac{-k\tau^\mu}{\mu}}max\{e^x-1,0\}
+\end{equation}
+
+\end{frame}
+
+
+\begin{frame}{Numerical example II}
+%\renewcommand{\arraystretch}{0.75}
+\begin{block}{ }
+\begin{equation}
+\small
+\label{3.40}
+    \begin{split}
+    &\frac{\partial ^\mu \nu (x,\tau)}{\partial \tau^\mu}+0.08(2+sinx)^2x^2\frac{\partial ^2 \nu (x,\tau)}{\partial x^2}+0.06x  \frac{\partial \nu (x,\tau)}{\partial x} -0.06\nu (x,\tau)   \\ \quad
+&\text{with the initial condition }\nu(x,0)=max(x-25e^{-0.06},0)
+\end{split}    
+\end{equation}
+
+
+\end{block}
+
+Using the Conformable Variational Iteration Method (C-VIM) technique, the recursive solution to the Eq. (\ref{3.40}) is \begin{equation*}
+  \begin{split}
+        \nu(x,\tau)&=\lim_{m \to \infty} \nu_m(x,\tau) \\ \quad 
+    &=max\{x-25e^{-0.06},0\}+0.06[max\{x-25e^{-0.06
+        },0\}-x] \\ \quad
+        &\times\bigg[\tau-\frac{\tau^{2-\mu}}{2-\mu}+\frac{0.06\tau^2}{2}+\frac{(0.06)^2\tau^3}{6}-
+        \frac{0.06\tau^{3-\mu}}{(2-\mu)(3-\mu)}+\\ \quad
+         &\frac{0.06\tau^{3-\mu}}{3-\mu}+\frac{\tau^{3-2\mu}}{3-2\mu}+.......\bigg]
+  \end{split}
+\end{equation*}
+\end{frame}
+
+\begin{frame}
+    Similarly applying Conformable Reduced Differential Transform Method (CRDTM), and Conformable Homotopy Analysis Method (CHAM) technique, the recursive solution to the Eq. (\ref{3.40})  is \begin{equation}
+\nu(x,\tau)=\bigg(1-e^{\frac{0.06\tau^\mu}{\mu}}\bigg)x+e^{\frac{0.06\tau^\mu}{\mu}} max\{x-25e^{-0.06},0\}
+\end{equation}
+
+\end{frame}
+
+
+
+\begin{frame}
+\centering
+    \begin{table*}
+\caption{Table 6: The result of CVIM, CRDTM, CHAM, and Exact,when $\mu = 1$.} 
+\begin{tabular}{p{0.05\linewidth}p{0.05\linewidth}p{0.15\linewidth}p{0.18\linewidth} p{0.15\linewidth} p{0.15\linewidth}}
+\hline
+&&&$\textcolor{black}{\mu=1}$\\
+\cline{3-6}
+$\textcolor{black}{x}$ & $\textcolor{black}{\tau}$ &  $\hspace{5}$  \textbf{CVIM} &  $\hspace{5} $  \textbf{CRDTM} & $\hspace{5} $ 
+\textbf{CHAM} & $\hspace{5} $  \textbf{Exact}  \\
+\hline
+0.2 & 0.1 & 0.992818 &  1.141729  & 1.141729 & 1.141729 \\
+
+ & 0.2 &  0.7867360 &  0.7720736  & 0.7720736 & 0.7720736 \\
+
+ & 0.3 &  0.9894027 &   0.9202085 &  0.9202085 &  0.9202085 \\
+
+ & 0.4 &  1.2240694 &   1.0195062 &  1.0195062 &  1.0195062  \\~\\
+
+
+0.4 & 0.1 & 1.263240 &  1.412151 & 1.412151 & 1.412151 \\
+
+ & 0.2 &  1.0571580 &   1.0424957 & 1.0424957 & 1.0424957   \\
+
+ & 0.3 & 1.2598246 &  1.1906304 &  1.1906304 &  1.1906304 \\
+
+ & 0.4 &  1.4944919 & 1.2899281 & 1.2899281 & 1.2899281 \\`\\
+ 
+
+0.6 & 0.1 & 1.593534 &  1.742445 & 1.742445 & 1.742445 \\
+
+ & 0.2 & 1.3874521 &   1.3727898 & 1.3727898 & 1.3727898 \\
+
+ & 0.3 & 1.5901188 &  1.5209245 &  1.5209245 &  1.5209245 \\
+
+ & 0.4 & 1.8247854 &  1.6202222 &  1.6202222 &  1.6202222 \\
+\hline
+\end{tabular}
+\end{table*}
+\end{frame}
+
+
+\begin{frame}
+ \begin{table*}
+\caption{} 
+\centering
+\begin{tabular}{p{0.05\linewidth}p{0.05\linewidth}p{0.15\linewidth}p{0.18\linewidth} p{0.15\linewidth} p{0.15\linewidth}}
+\hline
+&&&$\textcolor{black}{\mu=1}$\\
+\cline{3-6}
+$\textcolor{black}{x}$ & $\textcolor{black}{\tau}$ &  $\hspace{5}$  \textbf{CVIM} &  $\hspace{5} $  \textbf{CRDTM} & $\hspace{5} $ 
+\textbf{CHAM} & $\hspace{5} $  \textbf{Exact}  \\
+\hline\\
+
+0.8 & 0.1 & 1.996956 &  2.145867 & 2.145867 & 2.145867 \\
+
+ & 0.2 & 1.7908742 &  1.7762119  & 1.7762119 & 1.7762119 \\
+
+ & 0.3 &  1.99354092 &  1.9243467  &  1.9243467 &  1.9243467 \\
+
+ & 0.4 & 2.2282075 &   2.0236444 &  2.0236444 &  2.0236444 \\
+\hline
+\end{tabular}
+\end{table*}       
+\end{frame}
+
+\begin{frame}
+    \begin{table*}
+\centering
+\caption{Table 7: Comparision of Option Prices of TCS by Caputo derivative and Conformable derivative of FBSE($\textcolor{black}{\mu}$=0.90 to 1.00)}
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Scenario} & \textbf{0.90} & \textbf{0.92} & \textbf{0.94} & \textbf{0.96} & \textbf{0.98} & \textbf{1.00} \\
+\hline
+ITM (3400)  & 49.32 & 48.95 & 48.61 & 48.28 & 48.05 & 47.85 \\
+ITM (3400)  & 48.60 & 48.33 & 48.08 & 47.83 & 47.63 & 47.85 \\~\\
+ATM (3420)  & 26.10 & 25.90 & 25.75 & 25.65 & 25.50 & 25.40 \\
+ATM (3420)  & 25.50 & 25.35 & 25.20 & 25.05 & 24.95 & 25.40 \\~\\
+OTM (3500)  & 22.90 & 22.70 & 22.55 & 22.40 & 22.25 & 22.10 \\
+OTM (3500)  & 22.40 & 22.20 & 22.05 & 21.90 & 21.80 & 22.10 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\vspace{0.5cm}
+
+
+
+\end{frame}
+
+\begin{frame}{}
+
+\begin{table*}
+\centering
+\caption{Table 8: Comparision of Option Prices of Relianc by Caputo derivative and Conformable derivative of FBSE($\textcolor{black}{\mu}$=0.90 to 1.00)}
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Scenario} & \textbf{0.90} & \textbf{0.92} & \textbf{0.94} & \textbf{0.96} & \textbf{0.98} & \textbf{1.00} \\
+\hline
+ITM (1500)  & 34.40 & 34.05 & 33.72 & 33.20 & 33.00 & 32.80 \\
+ITM (1500)  & 33.85 & 33.60 & 33.35 & 33.20 & 33.00 & 32.80 \\~\\
+ATM (1520)  & 28.50 & 28.20 & 28.00 & 27.90 & 27.80 & 27.60 \\
+ATM (1520)  & 27.95 & 27.70 & 27.50 & 27.30 & 27.20 & 27.60 \\~\\
+OTM (1560)  & 20.20 & 20.00 & 19.85 & 19.75 & 19.60 & 19.50 \\
+OTM (1560)  & 19.75 & 19.55 & 19.40 & 19.25 & 19.15 & 19.50 \\
+\hline
+\end{tabular}
+\end{table*}
+\end{frame}
+
+
+
+\begin{frame}{Summary}
+\begin{itemize}
+    \item We solve the Fractional Black–Scholes Equation (FBSE) using the conformable fractional derivative, which is computationally efficient and avoids the heavy reliance on historical data required by Caputo or Riemann–Liouville derivatives.
+    \item All methods produced accurate and convergent solutions, with CHAM and CRDTM showing faster convergence.
+    \item The fractional order µ strongly affects option pricing: values near 1 align with classical BSM, while fractional µ captures market effects like volatility skew.
+    \item Conformable methods extend the flexibility, efficiency, and applicability of the Black–Scholes model for real market data. 
+\end{itemize} 
+\begin{block}{}
+     C. Vijayan and R. Manimaran, \textbf{Black-Scholes Equation described by the Conformable Fractional Derivative with Three Different Method}; \textit{\textbf{International Journal of Mathematics in Operational Research}} , Vol. 30, No. 2, 2025. (\textbf{SNIP-0.592,SCOPUS})
+\end{block}
+\end{frame}
+
+
+	
+
+\section{Chapter 6:  Solving Two-Dimensional Black-Scholes Equation by Conformable Shehu Homotopy Analysis Method}
+
+
+\begin{frame}{Chapter 6}
+\begin{block}{Chapter 6:  Solving Two-Dimensional Black-Scholes Equation by Conformable Shehu Homotopy Analysis Method}
+    
+\end{block}
+    
+\end{frame}
+
+\begin{frame}{Introduction}
+\justifying
+\begin{itemize}
+    \item The study focuses on solving the two-dimensional fractional Black–Scholes equation (FBSE) for European call options by employing the Conformable Shehu Homotopy Analysis Method (CSHAM). 
+    \item The FBSE incorporates conformable fractional derivatives to capture memory effects and irregularities in financial markets more effectively than the classical Black–Scholes model. 
+    \item CSHAM combines the advantages of the Shehu transform and the Homotopy Analysis Method, providing an efficient framework for solving nonlinear fractional partial differential equations. 
+    \item This approach simplifies the solution process, reduces computational effort, and ensures rapid convergence through the use of a convergence-control parameter. 
+    \item The method demonstrates accuracy and adaptability, making it a reliable tool for option pricing in higher-dimensional fractional models.
+\end{itemize}    
+\end{frame}
+
+
+
+\begin{frame}{Two Dimensional Black-Scholes Equation}
+
+\begin{block}{Two dimensional Black-Scholes equation \cite{T}}
+
+\begin{align}
+\label{2.33}
+    \begin{split}
+    D^\mu_\tau \nu =& \frac{1}{2}\sigma_1^2 \frac{\partial^2 \nu}{\partial x^2} + \frac{1}{2}\sigma_2^2 \frac{\partial^2 \nu}{\partial y^2} + \omega\sigma_1\sigma_2 \frac{\partial^2 \nu}{\partial x\partial y},
+      (x,y,\tau)\in \mathbb{R}\times\mathbb{R}\times[0,T]
+\\ \quad & \text{with the initial condition }\nu(x,y,0) = \max\{\tilde{\eta_1}e^x + \tilde{\eta_2}e^y - E,0\}, 
+\end{split}
+\end{align}
+\end{block}
+\end{frame}
+
+
+	\begin{frame}{Conformable Shehu Homotopy Analysis Method}
+
+
+\textbf{Nonlinear FPDE:}
+\begin{equation*}
+\label{4.5}
+(D^\mu \nu)(x,\tau) + R\nu(x,\tau) + \mathcal{N}\nu(x,\tau) = g(x,\tau), \quad 0 < \mu \leq 1,
+\end{equation*}
+where:
+\begin{itemize}
+    \item \( (D^\mu \nu)(x,\tau) \): Conformable fractional derivative (CFD).
+    \item \( R \) and \( \mathcal{N} \): linear and nonlinear operators, respectively.
+    \item \( g(x,\tau) \): source term.
+\end{itemize}
+
+\textbf{Apply the conformable Shehu transform to nonlinear FPDE}
+\begin{equation*}
+\label{4.6}
+\mathscr{S}_\mu\big[(D^\mu \nu)(x,\tau)\big] + \mathscr{S}_\mu\big[R\nu(x,\tau)\big] + \mathscr{S}_\mu\big[\mathcal{N}\nu(x,\tau)\big] = \mathscr{S}_\mu\big[g(x,\tau)\big].
+\end{equation*}
+
+Using the definition (\ref{1.13}) to the above equation
+\[
+\frac{s}{r}\mathscr{S}_\mu[\nu(x,\tau)] - \nu(x,0) + \mathscr{S}_\mu\big[R\nu(x,\tau)+\mathcal{N}\nu(x,\tau)\big] = \mathscr{S}_\mu[g(x,\tau)].
+\]
+
+
+\textbf{Construct the Homotopy:}
+\begin{equation*}
+\label{4.10}
+(1-q)\,\mathscr{S}_\mu\big[\Psi(x,\tau;q)-\nu_0(x,\tau)\big] = hq\,H(x,\tau)\,\mathbf{N}[\Psi(x,\tau;q)],
+\end{equation*}
+
+
+
+\end{frame}
+
+\begin{frame}{}
+\small
+with
+\begin{itemize}
+    \item \(q \in [0,1]\) (imbedding parameter),
+    \item \(h \neq 0\) (auxiliary parameter),
+    \item \(H(x,\tau) \neq 0\) (auxiliary function),
+    \item \(\nu_0(x,\tau)\): initial estimate,
+    \item and \(\Psi(x,\tau;q)\): unknown function satisfying
+    \[
+    \Psi(x,\tau;0)=\nu_0(x,\tau) \quad \text{and} \quad \Psi(x,\tau;1)=\nu(x,\tau).
+    \]
+\end{itemize}
+
+\textbf{m\textsuperscript{th} - Order Deformation Equation:}
+\[
+\mathscr{S}_\mu[\nu_m(x, \tau) - \chi_m \nu_{m-1}(x, \tau)] = h H(x, \tau) R_m(\vec{\nu}_{m-1}, x, \tau)
+\]
+
+\textbf{Apply Inverse Shehu Transform:}
+\[
+\nu_m(x, \tau) = \chi_m \nu_{m-1}(x, \tau) + \mathscr{S}_\mu^{-1}[h H(x, \tau) R_m(\vec{\nu}_{m-1}, x, \tau)]
+\]
+
+\textbf{Final Series Solution:}
+\[
+\nu(x, \tau) = \sum_{m=0}^\infty \nu_m(x, \tau)
+\]
+
+\textbf{Where:}
+\[
+\chi_m = 
+\begin{cases}
+0, & m \leq 1 \\
+1, & m > 1
+\end{cases}
+\quad
+R_m = \left.\frac{1}{\Gamma(m)} \frac{\partial^{m-1} \mathbf{N}[\Psi]}{\partial q^{m-1}}\right|_{q=0}
+\]
+
+
+\end{frame}
+
+
+\begin{frame}{Numerical Example}
+    \begin{block}{ }
+The solution to the time-fractional-order Black-Scholes model for European call options in two dimension equation is expressed as:   
+\end{block}
+
+\begin{eqnarray*}
+    \begin{split}
+        \nu&(x,y,\tau) = \max \left\{ \tilde{\eta_1} e^x + \tilde{\eta_2} e^y - E,0 \right\} + e^{x+y} \tau^{\mu} + \sum_{m=0}^{\infty} \left \biggl\{ \frac{\tau^{(m+1)\mu}}{(m+1)!\mu^{(m+1)}} \\  &\left. \quad  \times \left (\frac{1}{2^{(m+1)}}\sigma_1^{2(m+1)} \max\{\tilde{\eta_1} e^x, 0\} + \frac{1}{2^{(m+1)}}\sigma_2^{2(m+1)} \max\{\tilde{\eta_2} e^y, 0\} \right)
+ \\ &\left. \quad + e^{x+y}\left( \frac{\tau^{(m+2)\mu}\mu}{(m+2)!\mu^{(m+2)}} \left(\frac{\sigma_1^2}{2} + \frac{\sigma_2^2}{2} + \omega\sigma_1\sigma_2\right)^{(m+1)} - \\  &\left. \quad  \frac{\tau^{(m+1)\mu}\mu}{(m+1)!\mu^{(m+1)}} \left(\frac{\sigma_1^2}{2} + \frac{\sigma_2^2}{2} + \omega\sigma_1\sigma_2\right)^m\right)\right \biggl\}
+    \end{split}
+\end{eqnarray*}
+\end{frame}
+
+\begin{frame}{}
+    \begin{figure*}
+    \begin{minipage}{0.39\linewidth}
+        \centering    
+        \includegraphics[width=\linewidth]{CH4- 2.png}\par 
+    \caption{Figure 3: The solution of $\phi$ for $\tau$ = 0 to 1 with $x$=2.72.}
+    \end{minipage}\hfill
+    \begin{minipage}{0.39\linewidth}
+        \includegraphics[width=\linewidth]{CH4-3.png}\par
+    \caption{Figure 4: The solution of $\phi$ for $\tau$ = 0 to 1 with $y$=3.21.}
+    \end{minipage}
+\end{figure*}
+\end{frame}
+
+\begin{frame}{Summary}
+ \begin{itemize}
+     \item    The Conformable Shehu Homotopy Analysis Method (CSHAM) was applied to solve the two-dimensional time-fractional Black-Scholes equation for European call options.
+     \item The method provides a series solution with reduced computational complexity, fast convergence, and elimination of round-off errors.
+     \item The figures are useful for showing how two correlated assets (stocks) together influence an option’s price. 
+
+\item Overall, CSHAM proves to be a simple, accurate, and adaptable approach for solving fractional-order financial models.
+
+
+
+
+
+
+ \end{itemize}
+  \begin{block}{}
+         C. Vijayan and R. Manimaran,  \textbf{Solving Two-Dimensional Black-Scholes Equation by Conformable Shehu Homotopy Analysis Method}; \textit{\textbf{Mathematical Modelling of Engineering Problems}}, Vol.
+12, no. 2, 2025, pp. \text{629-635}. (\textbf{SNIP-0.689, SCOPUS})
+    \end{block}
+\end{frame}
+
+
+
+
+
+
+\section{Chapter 7:   Conclusion and Future Work}
+
+
+\begin{frame}{Chapter 7}
+\begin{block}{Chapter 7:   Conclusion and Future Work}
+    
+\end{block}
+    
+\end{frame}
+
+
+
+
+
+\begin{frame}{Conclusion}
+
+    
+ \begin{itemize}
+     \item  Explored various advanced mathematical approaches for option pricing that extend beyond traditional models.
+
+\item Introduced a stochastic delay model with Poisson jumps to capture memory and sudden changes in asset prices.
+
+\item Applied fractional Black-Scholes equations using:
+
+\begin{itemize}
+    \item Shehu Decomposition Method
+
+\item  Homotopy Analysis Shehu Transform Method
+
+\item  Conformable Fractional Derivatives
+\end{itemize}
+
+\item Solved a 2D Black-Scholes equation using a Conformable Shehu Homotopy Analysis Method for multi-asset modeling.
+
+\item These models provide more accurate and realistic tools for valuing options under uncertainty and market complexity.
+
+\item The work bridges theoretical innovation with practical applications in financial engineering.
+
+ \end{itemize}
+
+\end{frame}
+
+\begin{frame}{Future Work}
+    \begin{itemize}
+        \item Extend the developed methods to price American options under fractional and stochastic delay dynamics.
+
+        \item  Use real financial data to calibrate the parameters of  delay-jump-fractional model and fractional Black-Scholes model and test their predictive performance compared to classical models.
+
+        \item Extended by developing Black-Scholes models that incorporate real market assumptions, such as stochastic volatility, dividend yields, and time-varying risk factors, to provide more accurate option pricing in practical financial environments.
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Paper Presented - International Conference}
+\begin{block}{}
+\begin{itemize}
+\justifying
+\item  \lq \lq International Conference on Progress in Mathematics Towards Industrial Applications (PMTIA - 2021)" - presented a paper entitled \\ \lq \lq  A Comparative Analysis of the Fractional Black-Scholes Merton Model and the Fractional Heston Stochastic Volatility Model", organized by SRMIST, Ramapuram, Chennai, during 29.10.2021 and 30.10.2021. \\~\\
+        
+
+\item  \lq \lq International Conference on Mathematics, Statistics and Applications - 2022" - presented a paper entitled \lq \lq Application of Homotopy Analysis Shehu Transform Method and Homotopy Analysis Method for Fractional Black-Scholes Equation", organized by the Department of Mathematics and Statistics, School of Applied Science and Humanities, VFSTR (Deemed to be University), Vadlamudi, Guntur, Andhra Pradesh, during 10.06.2022 and 11.06.2022.
+\vspace{0.2cm} 
+
+\end{itemize}  
+\end{block} 
+\end{frame}
+\begin{frame}{Paper Presented}
+\begin{block}{}
+\begin{itemize}
+
+\justifying
+\item  \lq \lq International Conference on Mathematical Sciences, Modelling and Computational Intelligence (ICMSMCI - 2022)" - presented a paper entitled \lq \lq Solving Fractional Black-Scholes Partial Differential Equations By Shehu Decomposition Method", organized by the Department of Mathematics, School of Foundation Sciences, Kumaraguru College of Technology, Coimbatore, during 29.09.2022 and 30.09.2022.\\~\\
+
+
+\item  \lq \lq International Conference on Innovations and Recent Trends in
+Applied Mathematics (ICIRTAM-2025)" - presented a paper entitled \lq \lq Solving Fractional Black-Scholes Equation by Conformable Shehu Homotopy Analysis Method" organized
+by the Department of Mathematics, SRM Institute of Science and
+Technology, Vadapalani Campus, during 21.02.2025 and 22.02.2025.
+
+\end{itemize}  
+\end{block} 
+\end{frame}
+
+
+\begin{frame}{Paper Presented - National Conference}
+\begin{block}{}
+\begin{itemize}
+
+\justifying
+
+\item “National Conference on Recent Trends in Mathematics \& its Applications – NCRTMA’24” - presented a paper entitled “A Review of the Recent Advanced Methods to Solve Time Fractional Black-Scholes Model” organized by Department of Mathematics, SRM Institute of Science and Technology, Vadapalani Campus, Chennai during 16.04.2024 and 17.04.2024.
+
+\end{itemize}  
+\end{block} 
+\end{frame}
+
+
+\section{\textbf{Publications}}
+\begin{frame} {Publications}
+\justifying
+\begin{itemize}    	
+		\item C. Vijayan and R. Manimaran,  \textbf{Application of Homotopy Analysis Shehu Transform Method
+for Fractional Black - Scholes Equation; \textit{IAENG International Journal of Applied Mathematics}},  Vol.
+52, no. 2, 2023, pp. \text{743-756}.(\textbf{SNIP-0.689, SCOPUS})\\~\\
+		\item C. Vijayan and R. Manimaran,   \textbf{Option pricing techniques stochastic delay model with under
+Poisson jump; \textit{AIP Conference Proceedings}}, Vol 2852, no. 1, 2023,050012.
+		(\textbf{SNIP-0.291, SCOPUS})\\~\\
+        
+		\item C. Vijayan and R. Manimaran,  \textbf{Solving Two-Dimensional Black-Scholes Equation by Conformable Shehu Homotopy Analysis Method}, \textit{\textbf{Mathematical Modelling of Engineering Problems}}, Vol.
+12, no. 2, 2025, pp. \text{629-635}. (\textbf{SNIP-0.441, SCOPUS}) \\~\\
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Publications}
+    \begin{itemize}
+        \item  C. Vijayan and R. Manimaran, \textbf{Black-Scholes Equation described by the Conformable Fractional Derivative with Three Different Method}, \textit{\textbf{International Journal of Mathematics in Operational Research}} , Vol. 30, No. 2, 2025. (\textbf{SNIP-0.592,SCOPUS})\\~\\
+  
+\item R. Manimaran, N. Racshitha and C. Vijayan, \textbf{Estimation of
+Parameters in Geometric Brownian Motion for Stock Models},  \textit{Computational Methods for Differential Equations} \textbf{(Communicated)}\\~\\ 
+
+		\item    C. Vijayan and R. Manimaran, \textbf{Solving Fractional Black-Scholes Partial Differential Equation by Shehu Decomposition Method},  \textit{Computational Methods for Differential Equations} \textbf{(Communicated)}
+    \end{itemize}
+\end{frame}
+
+    \section{\textbf{References}}
+\begin{frame}[allowframebreaks]{References}
+	%\nocite{david2017fundamentals}
+	\nocite{*}
+	\bibliographystyle{ieeetr}
+	\bibliography{References}
+    \begin{thebibliography}{}
+        
+
+
+    
+\bibitem{Abdeljawad} T. Abdeljawad, "On conformable fractional calculus", Journal of Computational and Applied Mathematics, 279, 2015, 57-66.
+
+\bibitem{Acan} O. Acan, O. Firat, Y. Keskin, and G. Oturanc, "Solution of conformable fractional partial differential equations by reduced differential transform method", Selcuk Journal of Applied Mathematics, 2016.
+
+\bibitem{Ahmad} M. Ahmad, R. Mishra, R. Jain, "Solution of time-space fractional Black-Scholes European option pricing problem through fractional reduced differential transform method", Fractional Differential and Calculus, 11, 2021, 1-15.
+
+\bibitem{Ahmed1} E. Ahmed, H. Abdusalam, "On modified Black-Scholes equation", Chaos Solitons Fractals, 22(3), 2004, 583-587.
+
+\bibitem{Ahmad2} Ahmad, M., Mishra, R. and Jain, R., 2022. Analytical solution of one dimensional time fractional Black-Scholes equation through Laplace adomian decomposition method. Mathematics in Engineering, Science & Aerospace (MESA), 13(2).
+
+\bibitem{Alfaqeih} S. Alfaqeih, T. Ozis, "Solving fractional Black-Scholes European option pricing equations by Aboodh transform decomposition method", Palestine Journal of Mathematics, 9, 915-925, 2020.
+
+\bibitem{Allahviranloo} T. Allahviranloo, S. S. H. Behzadi, "The use of iterative methods for solving Black-Scholes equation", International Journal of Industrial Mathematics, 5(1), 1-11, 2013.
+
+
+\bibitem{Avci2} D. Avci, B.I. Eroglu, and N. Ozdemir, "Conformable fractional wave-like equation on a radial symmetric plate", In Theory and Applications of Non-integer Order Systems: 8th Conference on Non-integer Order Calculus and Its Applications: Springer International Publishing, 2017, 137-146.
+
+
+
+\bibitem{Bachelier} L.J.B Bachelier, "Theorie de la Speculation", Gauthier-Villars, Paris, 1900.
+
+\bibitem{Benattia} M.E. Benattia, K. Belghaba, "Shehu conformable fractional transform, theories and applications", Cankaya University Journal of Science and Engineering, 18(1), 2021, 24-32.
+
+\bibitem{Bhadane} R. P. Bhadane, P. K. Ghadle, A. A. Hamoud, "Approximate solution of fractional Black-Scholes European option pricing equation by using ETHPM", Nonlinear Functional Analysis and Applications, 25, 2020, 331-344.
+
+\bibitem{Black} F. Black, M.S. Scholes, "The pricing of options and corporate liabilities", Journal of Political Economy, 81, 1973, 637-654.
+
+\bibitem{Cruz} J.M Cruz, and D. Sevcovic, Option pricing in illiquid markets with jumps. Applied Mathematical Finance, 25(4), 2018, 395-415. 
+
+\bibitem{Edeki} O. S. Edeki, M. R. Jena, S. Chakraverty, D. Baleanu, "Coupled transform method for time-space fractional Black-Scholes option pricing model", Alexandria Engineering Journal, 59, 2020, 3239–3246.
+
+\bibitem{Elbeleze} A. A. Elbeleze, A. Kilicman, M. B. Taib, "Homotopy Perturbation Method for fractional Black-Scholes European option pricing equation", Mathematical Problems in Engineering, 2013, 1-7.
+
+\bibitem{Fadugba} S. E. Fadugba, H. O. Edogbanya, "Comparative study of two semi-analytical methods for the solution of time-fractional Black-Scholes equation in a Caputo sense", Trends in Applied Science Research, 15, 2020, 110-114.
+
+\bibitem{Fadugba2} S. E. Fadugba, "Homotopy analysis method and its applications in the valuation of European call options with time-fractional Black-Scholes equation", Chaos, Solitons Fractals, 141, 2020, 110351.
+
+\bibitem{Fahd} J. Fahd, T. Abdeljawad, "A modified Laplace transform for certain generalized fractional operators", Results in Nonlinear Analysis, 1(2), 2018, 88–98.
+
+\bibitem{Fall} A. N. Fall, S. N. N. Sene, "Black-Scholes option pricing equations described by the Caputo generalized fractional derivative", Chaos, Solitons Fractals, 125, 2019, 108-118.
+
+\bibitem{Ghandehari} M. A. M. Ghandehari, M. Ranjbar, "Using Homo-separation of variables for pricing European option of the fractional Black-Scholes model in financial markets", Mathematical Science Letters, 5, 2016, 181-187.
+
+\bibitem{Gorenflo} R. Gorenflo, A. A. Kilbas, M. F. Mainardi, V. S. Rogosin, "Mittag-Leffler functions, Related topics and Applications", Springer Monographs in Mathematics, 2014.
+
+\bibitem{Gulkac} V. Gulkac, "The homotopy perturbation method for the Black-Scholes equation", Journal of Statistical Computation and Simulation, 80, 2010, 1349-1354.
+
+\bibitem{Ghevariya} Ghevariya, S.J., 2022. Homotopy perturbation method to solve Black Scholes differential equation for ML-payoff function. Journal of Interdisciplinary Mathematics, 25(2), pp.553-561.
+
+\bibitem{Hemeda} A.A. Hemeda, "Modified homotopy perturbation method for solving fractional differential equations", Journal of Applied Mathematics, 2014(1), 2014, 594245.
+
+
+\bibitem{Hull} J.C. Hull, S. Basu, "Options, futures, and other derivatives", Pearson Education India, 2016.
+
+\bibitem{Khalil} R. Khalil, M. Al Horani, A. Yousef, M.A. Sababheh, "A new definition of fractional derivative", Journal of Computational and Applied Mathematics, 264, 2014, 65-70.
+
+\bibitem{Khan} A. W. Khan, A. F. Ansari, "European option pricing of fractional Black-Scholes model using Sumudu transform and its derivatives", General Letters in Mathematics, 1, 2016, 74-80.
+
+\bibitem{Kibas} A. A. Kibas, M. Saigo, R. K. Saxena, "Generalized Mittag-Leffler function and generalized fractional calculus operators", Integral Transforms and Special Functions, 15, 2004, 31-49.
+
+
+\bibitem{Kumar} S. Kumar, D. Kumar, J. Singh, "Numerical computation of fractional Black-Scholes equation arising in financial market", Egyptian Journal of Basic and Applied Sciences, 1(3-4), 2014, 177-183.
+
+\bibitem{Liao1} S. Liao, "Beyond perturbation: introduction to the homotopy analysis method", CRC Press, Boca Raton, 2003.
+
+\bibitem{Liu} S. Liu,  Y. Zhou,  Y. Wu, and X. Ge, "Option pricing under the jump diffusion and multifactor stochastic processes", Journal of Function Spaces, 2019(1), p.9754679.
+
+\bibitem{Lee} K.A. Lee,  K. Lee,  and S.H. Park, "A financial market of a stochastic delay equation", Bulletin of the Korean Mathematical Society, 56(5), 2019, pp.1129-1141.
+
+
+\bibitem{Maitama} S. Maitama, W. Zhao, "New Homotopy analysis transform for solving multidimensional fractional diffusion equation", Arab Journal of Basic and Applied Sciences, 27, 2019, 27-44.
+
+
+\bibitem{Ouafoudi} M. Ouafoudi, F. Gao, "Exact solution of fractional Black-Scholes European option pricing equations", Applied Mathematics, 9(1), 2018, 86-100.
+
+\bibitem{Owoyemi} A. E. Owoyemi, I. Sumiati, E. Rusyaman, S. Sukono, "Laplace decomposition method for solving fractional Black-Scholes European option pricing equation", International Journal of Quantitative Research and Modeling, 1(4), 2020, 194-207.
+
+\bibitem{Prathumwan} D. Prathumwan, K. Trachoo, "On the solution of two-dimensional fractional Black-Scholes equation for European put option", Advances in Difference Equations, 2020(1), 146.
+
+\bibitem{Saratha} S.R. Saratha, G. Sai Sundara Krishnan, M. Bagyalakshmi, C.P. Lim, "Solving Black-Scholes equations using fractional generalized homotopy analysis method", Computational and Applied Mathematics, 39, 2020, 1-35.
+
+\bibitem{S} K. Sawangtong, K. Trachoo, W. Sawangtong, B. Wiwattanapataphee, "The analytical solution for the Black-Scholes equation with two assets in the Liouville-Caputo fractional derivative sense", Mathematics, 6(8), 2018, 129.
+
+  
+
+\bibitem{Sprenkle} C.M. Sprenkle, "Warrant prices as indicators of expectations and preferences", Yale Economic Essays, 1(2), 1961, 178-231.
+
+\bibitem{Sumiati} I. Sumiati, A. T. Bon, "Sumudu Decomposition Method for Black-Scholes Option Pricing Equation".
+
+\bibitem{Swishchuk} A. Swishchuk, "Delay Stochastic Models in Finance", In Mathematical and Computational Approaches in Advancing Modern Science, 2016.
+
+\bibitem{T} S. Thanompolkrang, W. Sawangtong, P. Sawangtong, "Application of the generalized Laplace homotopy perturbation method to the time-fractional Black-Scholes equations based on the Katugampola fractional derivative in Caputo type", Computation, 9(3), 2021, 33.
+
+\bibitem{Wilmott} P. Wilmott, S. Howison, J. Dewynne, "The Mathematics of Financial Derivatives: A Student Introduction", Cambridge University Press, 1995.
+
+\bibitem{Yang} X. J. Yang, D. Baleanu, H. M. Srivastava, "Local fractional integral transforms and their applications", Academic Press, 2015.
+
+\bibitem{Yavuz} M. Yavuz, N. Ozdemir, "A different approach to the European option pricing model with new fractional operator", Mathematical Modeling of Natural Phenomena, 13(1), 2018, 1-12.
+
+\bibitem{Yu} J. Yu,  and M.J. Tomas III, "An Alternative Method for Analytical Solutions of Two‐Dimensional Black‐Scholes‐Merton Equation", Journal of Applied Mathematics, 2023(1), p.6725686.
+
+\bibitem{Zhang} J. Zhang, Y. Wang, S. Zhang, "A new homotopy transformation method for solving the fuzzy fractional Black–Scholes European option pricing equations under the concept of granular differentiability", Fractal and Fractional, 6(6), 2022, 286.
+
+
+\end{thebibliography}
+
+
+\end{frame}
+
+\begin{frame}
+	~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\LARGE\textcolor[rgb]{0.00,0.00,55}{\textbf{Thank You}}
+\end{frame}
+
+
+
+\end{document}
+
+
+
